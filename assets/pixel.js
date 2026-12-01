@@ -12,7 +12,7 @@
  *   Purchase          on the post-payment success page (join/success.html)
  * ----------------------------------------------------------------------------
  */
-window.PITCH3_PIXEL_ID = "YOUR_PIXEL_ID"; // <-- paste Kyle's Pixel ID here
+window.PITCH3_PIXEL_ID = "3000160010331428"; // <-- paste Kyle's Pixel ID here
 
 (function () {
   var id = window.PITCH3_PIXEL_ID;
