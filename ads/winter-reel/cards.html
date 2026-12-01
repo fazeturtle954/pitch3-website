@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Text cards for the Winter story reel, matched to v4.
+     Rendered one at a time to transparent 1080x1920 PNGs by build-reel.py
+     (?card=1..4). Edit the wording here. -->
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=block" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; background:transparent; overflow:hidden; }
+  body { position:relative; color:#fff; text-align:center; }
+  /* bottom darkening so text reads on any clip */
+  .shade { position:absolute; left:0; right:0; bottom:0; height:1000px;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 45%, rgba(0,0,0,.6) 100%); }
+  .card { position:absolute; left:40px; right:40px; display:none; text-shadow:0 3px 14px rgba(0,0,0,.45); }
+  .script { font-family:'Playfair Display', serif; font-style:italic; font-weight:600; }
+  .caps { font-family:Cinzel, serif; font-weight:700; letter-spacing:.14em; }
+  .blue { color:#61b3ff; }
+  .rule { display:flex; align-items:center; justify-content:center; gap:14px; margin:22px auto; }
+  .rule::before, .rule::after { content:""; width:100px; height:2px; background:rgba(255,255,255,.85); }
+  .rule b { width:16px; height:16px; background:#fff; transform:rotate(45deg); }
+
+  #c1 { top:1140px; }
+  #c1 .t1 { font-size:100px; line-height:1; }
+  #c1 .t2 { font-size:58px; margin-top:6px; }
+  #c1 .t3 { font-size:62px; }
+
+  #c2 { top:1130px; }
+  #c2 .t1 { font-size:42px; }
+  #c2 .t2 { font-size:80px; line-height:1.18; margin-top:8px; }
+
+  #c3 { top:1135px; }
+  #c3 .t1 { font-size:70px; }
+  #c3 .t2 { font-size:78px; }
+  #c3 .rule { margin:18px auto; }
+
+  #c4 { top:1125px; }
+  #c4 .t1 { font-size:74px; }
+  #c4 .t2 { font-size:78px; margin-top:4px; }
+  #c4 .t3 { font-size:30px; letter-spacing:.1em; }
+</style>
+</head>
+<body>
+  <div class="shade"></div>
+
+  <div class="card" id="c1">
+    <div class="script blue t1">Winter Break</div>
+    <div class="caps t2">PITCHING PROGRAM</div>
+    <div class="rule"><b></b></div>
+    <div class="script t3">Now enrolling</div>
+  </div>
+
+  <div class="card" id="c2">
+    <div class="script t1">Coached by the trainer behind</div>
+    <div class="caps blue t2">3 MLB FIRST-<br>ROUND PICKS</div>
+  </div>
+
+  <div class="card" id="c3">
+    <div class="caps t1">SMALL GROUPS OF 4</div>
+    <div class="rule"><b></b></div>
+    <div class="script blue t2">Ages 12 &amp; up</div>
+  </div>
+
+  <div class="card" id="c4">
+    <div class="script t1">Train up to</div>
+    <div class="caps blue t2">5 DAYS A WEEK</div>
+    <div class="rule"><b></b></div>
+    <div class="caps t3">PITCH3PERFORMANCE.COM &nbsp;·&nbsp; FORT LAUDERDALE</div>
+  </div>
+
+<script>
+  var n = new URLSearchParams(location.search).get('card') || '1';
+  document.getElementById('c' + n).style.display = 'block';
+</script>
+</body>
+</html>
