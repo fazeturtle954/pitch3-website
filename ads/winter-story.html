@@ -4,86 +4,78 @@
 <meta charset="UTF-8">
 <title>PITCH3 Winter Ready — Story Ad (1080x1920)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800;900&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
 <style>
-  :root { --navy:#0a1733; --deep:#050e22; --sky:#4ea8ff; --ice:#cfe3ff; }
+  /* Instagram story safe zone: keep content between ~240px from the top and ~300px from the bottom */
+  :root { --deep:#050e22; --sky:#4ea8ff; --ice:#cfe3ff; --muted:#8fa3c4; --line:rgba(207,227,255,.14); --sale:#e63946; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { width:1080px; height:1920px; overflow:hidden; background:var(--deep); }
-  body { font-family:Inter, -apple-system, sans-serif; color:#fff; position:relative; }
+  body { font-family:Inter, -apple-system, sans-serif; color:#fff; position:relative; font-variant-numeric:tabular-nums; }
 
-  /* background: photo fading into navy, with diagonal speed lines */
-  .photo { position:absolute; left:0; top:0; width:1080px; height:1060px;
-    background:url(../assets/field-session.jpg) center 28%/cover no-repeat; }
+  /* the one rich moment: Kyle with his pitchers */
+  .photo { position:absolute; left:0; top:0; width:1080px; height:1240px;
+    background:url(../assets/field-session.jpg) center -120px/1080px auto no-repeat; }
   .photo::after { content:""; position:absolute; inset:0;
-    background:linear-gradient(180deg, rgba(5,14,34,.55) 0%, rgba(5,14,34,.15) 30%, rgba(5,14,34,.65) 70%, var(--deep) 100%); }
-  .lines { position:absolute; inset:0;
-    background:repeating-linear-gradient(115deg, rgba(78,168,255,.06) 0 2px, transparent 2px 46px); }
+    background:linear-gradient(180deg, rgba(5,14,34,.8) 0%, rgba(5,14,34,.35) 18%, rgba(5,14,34,0) 30%, rgba(5,14,34,0) 52%, rgba(5,14,34,.88) 76%, var(--deep) 100%); }
 
-  /* content sits inside Instagram story safe zone (~250px top, ~340px bottom) */
-  .top { position:absolute; top:240px; left:70px; right:70px; display:flex; justify-content:space-between; align-items:flex-start; }
-  .logo { width:300px; filter:drop-shadow(0 6px 18px rgba(0,0,0,.5)); }
-  .tag { text-align:right; }
-  .tag b { display:inline-block; background:#fff; color:var(--navy); font-family:Anton; font-size:34px; letter-spacing:4px;
-    padding:6px 22px; transform:skewX(-12deg); }
-  .tag span { display:block; margin-top:14px; font-weight:800; font-size:22px; letter-spacing:7px; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.9); }
+  .top { position:absolute; top:244px; left:72px; }
+  .logo { width:216px; display:block; }
+  .where { margin-top:12px; font-size:26px; font-weight:500; color:#fff; }
 
-  .headline { position:absolute; top:690px; left:0; right:0; text-align:center; }
-  .headline h1 { font-family:Anton; font-weight:400; font-size:172px; line-height:.92; letter-spacing:2px;
-    transform:skewX(-9deg); text-shadow:0 10px 30px rgba(0,0,0,.55); }
-  .headline h1 .sky { color:var(--sky); }
-  .headline h2 { margin-top:26px; font-weight:900; font-size:44px; letter-spacing:16px; display:flex; align-items:center; justify-content:center; gap:26px; }
-  .headline h2::before, .headline h2::after { content:""; width:90px; height:4px; background:var(--sky); }
+  .main { position:absolute; top:864px; left:72px; right:72px; }
+  .cred { font-size:28px; font-weight:500; color:var(--ice); }
+  .cred b { font-weight:600; color:#fff; }
+  h1 { margin-top:16px; font-family:Anton; font-weight:400; font-size:168px; line-height:.9; letter-spacing:1px;
+    transform:skewX(-9deg); transform-origin:left bottom; }
+  h1 .sky { color:var(--sky); }
+  .sub { margin-top:28px; font-size:34px; font-weight:500; }
+  .focus { margin-top:8px; font-size:28px; line-height:1.45; color:var(--muted); }
 
-  .weeks { margin-top:16px; font-weight:800; font-size:26px; letter-spacing:5px; color:var(--ice); }
-  .banner { position:absolute; top:1178px; left:-40px; right:-40px; height:118px; background:var(--sky);
-    transform:rotate(-4deg); border-top:6px solid #fff; border-bottom:6px solid #fff;
-    display:flex; align-items:center; justify-content:center; gap:34px; box-shadow:0 14px 40px rgba(0,0,0,.45); }
-  .banner span { font-family:Anton; font-size:64px; color:var(--deep); letter-spacing:2px; transform:skewX(-9deg); }
-  .banner i { font-style:normal; font-size:44px; color:#fff; }
+  .price { margin-top:40px; display:flex; align-items:baseline; gap:20px; }
+  .sale { align-self:center; background:var(--sale); color:#fff; font-size:24px; font-weight:600; padding:8px 14px; border-radius:8px; }
+  .now { font-family:Anton; font-size:92px; line-height:1; transform:skewX(-9deg); }
+  .now sup { font-size:48px; vertical-align:top; position:relative; top:8px; }
+  .was { font-size:40px; color:var(--muted); text-decoration:line-through; }
+  .fee { margin-top:8px; font-size:24px; color:var(--muted); }
 
-  .cred { position:absolute; top:1330px; left:60px; right:60px; text-align:center; font-size:29px; font-weight:500; color:var(--ice); }
-  .cred b { color:#fff; font-weight:900; }
-  .cred .star { color:var(--sky); }
+  .times { margin-top:40px; display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); }
+  .times div { padding-top:20px; }
+  .times div + div { padding-left:28px; border-left:1px solid var(--line); }
+  .times small { display:block; font-size:24px; color:var(--muted); }
+  .times b { display:block; margin-top:4px; font-family:Anton; font-weight:400; font-size:48px; line-height:1.1; }
 
-  .focus { position:absolute; top:1386px; left:60px; right:60px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-  .focus div { border:3px solid rgba(78,168,255,.55); background:rgba(10,23,51,.85); text-align:center;
-    font-family:Anton; font-size:31px; letter-spacing:3px; padding:14px 0; transform:skewX(-10deg); }
-
-  .groups { position:absolute; top:1480px; left:60px; right:60px; display:flex; justify-content:center; gap:18px; align-items:center; }
-  .groups .g { flex:1; background:#fff; color:var(--navy); border-radius:8px; text-align:center; padding:10px 0 8px; }
-  .groups .g b { display:block; font-weight:900; font-size:20px; letter-spacing:3px; color:#3b5a8f; }
-  .groups .g span { display:block; font-family:Anton; font-size:44px; line-height:1.05; }
-
-  .footer { position:absolute; bottom:0; left:0; right:0; height:300px; background:linear-gradient(180deg, transparent, rgba(0,0,0,.35)); }
+  .motto { position:absolute; top:1660px; left:0; right:0; text-align:center; font-family:Anton; font-size:40px;
+    letter-spacing:1px; transform:skewX(-9deg); }
+  .motto span { color:var(--sky); }
 </style>
 </head>
 <body>
   <div class="photo"></div>
-  <div class="lines"></div>
 
   <div class="top">
     <img class="logo" src="../brand/logo/pitch3-logo-white-tight.png" alt="PITCH3">
-    <div class="tag"><b>PITCHERS ONLY</b><span>FORT LAUDERDALE, FL</span></div>
   </div>
 
-  <div class="headline">
-    <h1>WINTER<br><span class="sky">READY</span></h1>
-    <h2>PITCHING PROGRAM</h2>
-    <p class="weeks">5 WEEKS · TRAIN EVERY DAY OVER BREAK</p>
+  <div class="main">
+    <p class="cred">Coached by the trainer behind <b>3 MLB first-round picks</b></p>
+    <h1>WINTER <span class="sky">READY</span></h1>
+    <p class="sub">5 weeks with Coach Kyle · Dec 7 – Jan 8</p>
+    <p class="focus">Pitchers 12 and up · Fort Lauderdale<br>Velocity, mechanics, arm care and strength</p>
+
+    <div class="price">
+      <span class="sale">Winter special</span>
+      <span class="now">$497<sup>.99</sup></span>
+      <span class="was">$600</span>
+    </div>
+    <p class="fee">+ 3% card fee</p>
+
+    <div class="times">
+      <div><small>Daytime</small><b>9 &amp; 11 AM</b></div>
+      <div><small>After school</small><b>3:45 PM</b></div>
+      <div><small>Saturdays</small><b>9 AM</b></div>
+    </div>
   </div>
 
-  <div class="banner"><span>NOW ENROLLING</span><i>★</i><span>AGES 12 &amp; UP</span></div>
-
-  <p class="cred"><span class="star">★</span> Coached by the trainer behind <b>3 MLB first-round picks</b> <span class="star">★</span></p>
-
-  <div class="focus"><div>VELOCITY</div><div>MECHANICS</div><div>ARM CARE</div><div>STRENGTH</div></div>
-
-  <div class="groups">
-    <div class="g"><b>DAYTIME</b><span>9 &amp; 11 AM</span></div>
-    <div class="g"><b>AFTER SCHOOL</b><span>3:45 PM</span></div>
-    <div class="g"><b>SATURDAY</b><span>9 AM</span></div>
-  </div>
-
-  <div class="footer"></div>
+  <p class="motto">WHY WOULDN'T <span>WE?</span></p>
 </body>
 </html>
