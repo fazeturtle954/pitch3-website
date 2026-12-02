@@ -749,6 +749,7 @@ button { font-family: inherit; cursor: pointer; }
 .winter-price .now { font-size: 48px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .winter-price s { font-size: 22px; color: rgba(255,255,255,.55); text-decoration-color: #e63946; text-decoration-thickness: 2px; }
 .winter-price .tag { background: #e63946; color: #fff; font-size: 13px; font-weight: 600; padding: 4px 8px; border-radius: 6px; }
+.winter-fee { margin: 8px 0 0 !important; font-size: 14px !important; color: rgba(255,255,255,.6) !important; }
 .winter-feature .hero-ctas { margin-top: 28px; }
 .winter-feature .btn { background: var(--sky); color: var(--blue-dark); }
 .winter-feature .btn:hover { background: #7cc0ff; }

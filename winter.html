@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Winter Ready Pitching Program — PITCH3, Fort Lauderdale</title>
-<meta name="description" content="5-week winter pitching program in Fort Lauderdale, Dec 7 – Jan 8. Ages 12+. Groups of 4: daytime, after school or Saturday, and every day over winter break. Winter special: $497.99 (reg. $600).">
+<meta name="description" content="5-week winter pitching program in Fort Lauderdale, Dec 7 – Jan 8. Ages 12+. Groups of 4: daytime, after school or Saturday, and every day over winter break. Winter special: $497.99 (reg. $600) + 3% card service fee.">
 <meta property="og:title" content="PITCH3 Winter Ready Pitching Program">
 <meta property="og:description" content="Starts Dec 7. Groups of 4. Daytime, after school or Saturday. Ages 12+.">
 <meta property="og:image" content="ads/winter-story.png">
@@ -103,6 +103,7 @@ a { color:inherit; text-decoration:none; }
 .sale-tag { display:inline-block; background:#e63946; color:#fff; font-family:Inter; font-size:13px; font-weight:600; padding:4px 8px; border-radius:6px; margin-bottom:8px; }
 .was { font-family:Anton; font-size:28px; line-height:1; color:var(--mute); text-decoration:line-through; text-decoration-color:#e63946; text-decoration-thickness:3px; }
 .save { font-family:Inter; font-size:14px; font-weight:600; color:var(--sky); margin-top:4px; }
+.fee { font-family:Inter; font-size:13px; font-weight:400; color:var(--mute); margin-top:4px; }
 @media (max-width:640px){ .price-box { text-align:left; } }
 .checks { list-style:none; padding:0; margin:20px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:12px 24px; }
 @media (max-width:620px){ .checks { grid-template-columns:1fr; } }
@@ -236,7 +237,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
           <h3 class="display">WINTER READY</h3>
           <p>5 weeks · Dec 7 – Jan 8 · groups of 4</p>
         </div>
-        <div class="price-box"><div class="sale-tag">Winter special</div><div class="was">$600</div><div class="price">$497<sup>.99</sup><small>total</small></div><div class="save">Save $102</div></div>
+        <div class="price-box"><div class="sale-tag">Winter special</div><div class="was">$600</div><div class="price">$497<sup>.99</sup><small>total</small></div><div class="save">Save $102</div><div class="fee">+ 3% card service fee ($14.94)</div></div>
       </div>
       <ul class="checks">
         <li>Small-group coaching, real reps every session</li>
@@ -257,7 +258,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
     <div class="steps">
       <div class="step"><b>1</b>Pick a group time</div>
       <div class="step"><b>2</b>Tell us about your pitcher</div>
-      <div class="step"><b>3</b>Pay $497.99 to lock it in</div>
+      <div class="step"><b>3</b>Pay $512.93 to lock it in ($497.99 + 3% card fee)</div>
     </div>
     <div class="book" id="book-box">
       <!-- Filled in by the script below once BOOKING_URL is set -->
@@ -290,6 +291,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
       <details><summary>Who is this for?</summary><p>Pitchers 12 and up who want to get better, from travel ball to high school to college. Groups are capped at 4, so every player gets coached.</p></details>
       <details><summary>Does he have to come every day?</summary><p>No. He can come to his group as often as he wants, plus every Saturday at 9 AM, and every day over break. The more he comes, the more he gets out of it. The price is the same either way.</p></details>
       <details><summary>Will he be throwing with older or younger players?</summary><p>Groups can mix ages, from middle school up to college. Younger pitchers get to see what college arms do up close, and every player's throwing plan is built for his age and his arm.</p></details>
+      <details><summary>Is there a card fee?</summary><p>Yes. Card payments have a 3% service fee to cover processing, so the winter special comes to $512.93 at checkout ($497.99 + $14.94).</p></details>
       <details><summary>Can he join after the program starts?</summary><p>Yes. Late joiners pay $99 for each week that's left. Text Kyle and he'll get you set up.</p></details>
       <details><summary>Where is it?</summary><p>Fort Lauderdale. The exact field and any schedule changes go out in the parent group chat once you book.</p></details>
       <details><summary>Can he switch groups?</summary><p>Yes, if there's room. Just text Kyle. If your time is full, he'll open a new group.</p></details>
@@ -367,7 +369,7 @@ if (/^https:\/\/([a-z0-9-]+\.as\.me|app\.acuityscheduling\.com)\//i.test(BOOKING
   var seen = false;
   new IntersectionObserver(function (es, o) {
     if (!seen && es[0].isIntersecting) { seen = true; o.disconnect();
-      PITCH3.track('InitiateCheckout', {currency:'USD', value:497.99, content_name:'winter'}); }
+      PITCH3.track('InitiateCheckout', {currency:'USD', value:512.93, content_name:'winter'}); }
   }, {threshold:.4}).observe(box);
 }
 </script>
