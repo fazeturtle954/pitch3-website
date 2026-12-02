@@ -41,7 +41,7 @@ Turn on **Show number of spots left** (Customize Appearance / Scheduling Page op
 
 ## 4. Questions to ask (Intake form)
 Customize → Intake Form Questions → **New form**, attach it to Winter Ready only.
-Acuity already asks for name, phone and email. Tell parents to use their own details there.
+Acuity already asks for name, phone and email. Whoever books (player or parent) uses their own details there.
 1. Player's name (required)
 2. Player's age (required)
 3. Any arm pain or injuries in the last year? If yes, what happened, and is he cleared to throw? (required)
@@ -53,7 +53,7 @@ Then in payment settings, make payment **required at booking**.
 
 ## 6. Notifications
 - Emails & Texts → set the client confirmation:
-  "You're in! Kyle will text you the field location and add you to the parent group chat within 24 hours."
+  "You're booked and paid. Kyle will text you the field location and schedule within 24 hours."
 - Make sure Kyle gets an email/text for every new booking (Notifications → "Email me when…").
 
 ## 7. Test it
@@ -79,7 +79,7 @@ and sends a payment link for $99 x weeks left.
 ## Still to decide
 - Confirm the field is free weekdays at 3:45 PM
 - Meta Pixel ID → `assets/pixel.js` and Acuity
-- Parent updates: calendar for the schedule + a group chat where only Kyle posts
+- Updates: Kyle texts each family or player directly (no group chat; some players book for themselves)
 
 ## Two funnels (video ad vs picture ad)
 Both ads go to the same page, and the link decides what shows at the top:
