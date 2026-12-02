@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Winter Ready Pitching Program — PITCH3, Fort Lauderdale</title>
-<meta name="description" content="5-week winter pitching program in Fort Lauderdale, Dec 7 – Jan 8. Ages 12+. Groups of 4: daytime, after school or Saturday, and every day over winter break. $497.">
+<meta name="description" content="5-week winter pitching program in Fort Lauderdale, Dec 7 – Jan 8. Ages 12+. Groups of 4: daytime, after school or Saturday, and every day over winter break. Winter special: $497.99 (reg. $600).">
 <meta property="og:title" content="PITCH3 Winter Ready Pitching Program">
 <meta property="og:description" content="Starts Dec 7. Groups of 4. Daytime, after school or Saturday. Ages 12+.">
 <meta property="og:image" content="ads/winter-story.png">
@@ -98,6 +98,12 @@ body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index
 .package-head p { margin:6px 0 0; color:var(--mute); font-size:14px; }
 .price { font-family:Anton; font-size:64px; line-height:1; }
 .price small { font-family:Inter; font-size:14px; font-weight:700; color:var(--mute); margin-left:4px; }
+.price sup { font-size:28px; vertical-align:top; position:relative; top:6px; }
+.price-box { text-align:right; }
+.sale-tag { display:inline-block; background:#e63946; color:#fff; font-family:Inter; font-size:12px; font-weight:800; letter-spacing:.08em; padding:4px 10px; border-radius:4px; margin-bottom:6px; }
+.was { font-family:Anton; font-size:28px; line-height:1; color:var(--mute); text-decoration:line-through; text-decoration-color:#e63946; text-decoration-thickness:3px; }
+.save { font-family:Inter; font-size:13px; font-weight:800; color:#e63946; margin-top:4px; }
+@media (max-width:640px){ .price-box { text-align:left; } }
 .checks { list-style:none; padding:0; margin:20px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:12px 22px; }
 @media (max-width:620px){ .checks { grid-template-columns:1fr; } }
 .checks li { position:relative; padding-left:30px; font-weight:700; font-size:15px; }
@@ -230,7 +236,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
           <h3 class="display">WINTER READY</h3>
           <p>5 weeks · Dec 7 – Jan 8 · groups of 4</p>
         </div>
-        <div class="price">$497<small>total</small></div>
+        <div class="price-box"><div class="sale-tag">WINTER SPECIAL</div><div class="was">$600</div><div class="price">$497<sup>.99</sup><small>total</small></div><div class="save">Save $102</div></div>
       </div>
       <ul class="checks">
         <li>Small-group coaching, real reps every session</li>
@@ -251,7 +257,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
     <div class="steps">
       <div class="step"><b>1</b>Pick a group time</div>
       <div class="step"><b>2</b>Tell us about your pitcher</div>
-      <div class="step"><b>3</b>Pay $497 to lock it in</div>
+      <div class="step"><b>3</b>Pay $497.99 to lock it in</div>
     </div>
     <div class="book" id="book-box">
       <!-- Filled in by the script below once BOOKING_URL is set -->
@@ -361,7 +367,7 @@ if (/^https:\/\/([a-z0-9-]+\.as\.me|app\.acuityscheduling\.com)\//i.test(BOOKING
   var seen = false;
   new IntersectionObserver(function (es, o) {
     if (!seen && es[0].isIntersecting) { seen = true; o.disconnect();
-      PITCH3.track('InitiateCheckout', {currency:'USD', value:497, content_name:'winter'}); }
+      PITCH3.track('InitiateCheckout', {currency:'USD', value:497.99, content_name:'winter'}); }
   }, {threshold:.4}).observe(box);
 }
 </script>

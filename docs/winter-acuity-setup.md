@@ -16,14 +16,14 @@ Appointments → Appointment Types → **New Type**
 |---|---|
 | Name | Winter Ready Pitching Program |
 | Duration | 60 min (or however long a session runs) |
-| Price | **$497** |
+| Price | **$497.99** (winter special, reg. $600) |
 | Class / group | Check **"This is a class"** (group) |
 | Max people per class | **4** |
 | Location | Fort Lauderdale. Kyle texts the field details after booking |
 
 Description:
 > Pick your group. This books your pitcher into that group for all 5 weeks,
-> Dec 7 – Jan 8, plus Saturdays and every day over winter break. $497 total.
+> Dec 7 – Jan 8, plus Saturdays and every day over winter break. $497.99 total (winter special, reg. $600).
 
 ## 3. Add the 4 group times
 Booking a class = joining that group for all 5 weeks, so only add the **first day of each group**.
