@@ -158,6 +158,9 @@ a { color:inherit; text-decoration:none; }
 .cred.billboard .n { font-size:96px; line-height:.85; transform:skewX(-9deg); }
 .cred.billboard .t { font-size:clamp(28px,6vw,44px); line-height:1; transform:skewX(-9deg); text-align:left; }
 
+.free-help { text-align:center; color:var(--mute); margin:16px auto 0; max-width:560px; font-size:15px; }
+.free-help a { color:var(--sky); }
+
 /* track record */
 .mlb { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; }
 @media (max-width:700px){ .mlb { grid-template-columns:1fr; } }
@@ -271,6 +274,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
         <a class="btn" href="sms:+19543099946?&amp;body=Hi%20%E2%80%94%20I%27d%20like%20to%20book%20a%20free%20evaluation." onclick="PITCH3.track('Lead', {content_name:'winter-free-fallback'})">Text us</a>
       </div>
     </div>
+    <p class="free-help">No times showing for his age yet? <a href="sms:+19543099946?&amp;body=Hi%20%E2%80%94%20I%27d%20like%20to%20book%20a%20free%20evaluation." onclick="PITCH3.track('Lead', {content_name:'winter-free-help'})">Text us at (954) 309-9946</a> and we'll set up his evaluation.</p>
   </div>
 </section>
 
