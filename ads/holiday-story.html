@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PITCH3 Holiday Special — Story Ad (1080x1920)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  /* Instagram story safe zone: keep content between ~240px from the top and ~300px from the bottom */
+  :root { --deep:#050e22; --sky:#4ea8ff; --ice:#cfe3ff; --muted:#8fa3c4; --line:rgba(207,227,255,.14); --sale:#e63946; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--deep); }
+  body { font-family:Inter, -apple-system, sans-serif; color:#fff; position:relative; font-variant-numeric:tabular-nums; }
+
+  /* the one rich moment: Kyle with his pitchers */
+  .photo { position:absolute; left:0; top:0; background-color:var(--deep); width:1080px; height:1240px;
+    background:url(../assets/field-session.jpg) center 0px/1080px auto no-repeat; }
+  .photo::after { content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(5,14,34,.8) 0%, rgba(5,14,34,.35) 18%, rgba(5,14,34,0) 30%, rgba(5,14,34,0) 52%, rgba(5,14,34,.88) 76%, var(--deep) 100%); }
+
+  .top { position:absolute; top:244px; left:72px; right:72px; }
+  .logo { width:200px; display:block; }
+  /* billboard: the credential everyone should read first */
+  .billboard { margin-top:24px; background:var(--sky); color:var(--deep); border-radius:12px;
+    padding:18px 28px 14px; display:flex; align-items:center; gap:22px; font-family:Anton; letter-spacing:1px; }
+  .billboard .n { font-size:200px; line-height:.85; transform:skewX(-9deg); }
+  .billboard .t { font-size:84px; line-height:.98; transform:skewX(-9deg); }
+
+  .main { position:absolute; top:900px; left:72px; right:72px; }
+  h1 { font-family:Anton; font-weight:400; font-size:168px; line-height:.9; letter-spacing:1px;
+    transform:skewX(-9deg); transform-origin:left bottom; }
+  h1 .sky { color:var(--sky); }
+  .work { margin-top:28px; display:flex; flex-wrap:wrap; gap:12px; }
+  .work span { font-family:Anton; font-size:46px; line-height:1; padding:12px 20px 10px;
+    border:2px solid var(--sky); border-radius:10px; color:#fff; }
+  .sub { margin-top:28px; font-size:34px; font-weight:500; }
+  .where { margin-top:8px; font-size:30px; color:var(--ice); }
+  .where b { font-weight:600; color:#fff; }
+
+  .price { margin-top:36px; display:flex; align-items:baseline; gap:20px; }
+  .sale { align-self:center; background:var(--sale); color:#fff; font-size:24px; font-weight:600; padding:8px 14px; border-radius:8px; }
+  .now { font-family:Anton; font-size:84px; line-height:1; transform:skewX(-9deg); }
+  .now sup { font-size:48px; vertical-align:top; position:relative; top:8px; }
+  .now .free { color:var(--sky); }
+  .was { font-size:40px; color:var(--muted); text-decoration:line-through; }
+  .fee { margin-top:12px; font-size:28px; color:var(--ice); }
+
+  .times { margin-top:36px; display:grid; grid-template-columns:1.5fr 1fr 1fr; border-top:1px solid var(--line); }
+  .times div { padding-top:20px; }
+  .times div + div { padding-left:28px; border-left:1px solid var(--line); }
+  .times small { display:block; font-size:24px; color:var(--muted); }
+  .times b { display:block; margin-top:4px; font-family:Anton; font-weight:400; font-size:48px; line-height:1.1; }
+
+  .motto { margin-top:36px; font-family:Anton; font-size:48px;
+    letter-spacing:1px; transform:skewX(-9deg); }
+  .motto span { color:var(--sky); }
+</style>
+</head>
+<body>
+  <div class="photo"></div>
+
+  <div class="top">
+    <img class="logo" src="../brand/logo/pitch3-logo-white-tight.png" alt="PITCH3">
+    <div class="billboard"><span class="n">3</span><span class="t">MLB FIRST-ROUND<br>PICKS</span></div>
+  </div>
+
+  <div class="main">
+    <h1>HOLIDAY <span class="sky">SPECIAL</span></h1>
+    <div class="work"><span>VELOCITY</span><span>MECHANICS</span><span>ARM CARE</span><span>STRENGTH</span></div>
+    <p class="sub">Pitchers 9 and up · 5 weeks, Dec 7 – Jan 9</p>
+    <p class="where"><b>Holiday Park</b> · Fort Lauderdale</p>
+
+    <div class="price">
+      <span class="now"><span class="free">1 OR 2</span> DAYS A WEEK</span>
+    </div>
+
+    <div class="times">
+      <div><small>Monday – Friday</small><b>9 AM – 12 PM</b></div>
+      <div><small>Saturday</small><b>9 AM</b></div>
+      <div><small>Every session</small><b>1 HOUR</b></div>
+    </div>
+    <p class="motto">WHY WOULDN'T <span>WE?</span></p>
+  </div>
+
+</body>
+</html>

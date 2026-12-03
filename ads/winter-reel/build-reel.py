@@ -31,14 +31,14 @@ def run(cmd):
         sys.exit(f"failed: {' '.join(cmd)}\n{r.stderr[-1500:]}")
 
 
-def render_cards(tmp):
+def render_cards(tmp, cards_file="cards.html"):
     paths = []
     for n, _, _ in CARDS:
         out = os.path.join(tmp, f"card{n}.png")
         run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
              "--default-background-color=00000000", "--virtual-time-budget=6000",
              "--window-size=1080,1920", f"--screenshot={out}",
-             f"file://{HERE}/cards.html?card={n}"])
+             f"file://{HERE}/{cards_file}?card={n}"])
         paths.append(out)
     return paths
 
@@ -47,6 +47,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("clips", nargs="+")
     ap.add_argument("-o", "--out", default=os.path.join(HERE, "winter-reel.mp4"))
+    ap.add_argument("--cards", default="cards.html", help="card wording file in this folder")
     ap.add_argument("--music", help="use this track instead of the v4 beat: PATH or PATH@seconds-to-skip "
                                     "(line its big hit up with the logo cut)")
     a = ap.parse_args()
@@ -68,7 +69,7 @@ def main():
         clips = clips[:len(SHOTS)]
 
     with tempfile.TemporaryDirectory() as tmp:
-        cards = render_cards(tmp)
+        cards = render_cards(tmp, a.cards)
         inputs, chains = [], []
         for i, (spec, dur, sp) in enumerate(zip(clips, shots, speeds)):
             path, _, start = spec.rpartition("@") if "@" in spec else (spec, "", "")
