@@ -20,17 +20,19 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = 'clips/sdr/'
-TEMPLATE = [1.6, 3.0, 4.8, 6.6, 8.0, 9.4, 11.8, 13.2]   # cut times; the last one is the logo
+TEMPLATE = [1.8, 3.4, 5.4, 7.4, 9.0, 10.6, 13.2, 14.8]  # cut times; the last one is the logo
+CARDS = [2.8, 2.4, 2.4]   # first 3 text cards; the Spring Ready card gets the rest (about 4.2s)
+BADGE = '541,1334'        # centre of the Free evaluation billboard on the Spring Ready card
 HOOK = 3.0
 
 # ---- every usable moment we have, by what it shows ----
-COPY_DELIVERY = ('clips/IMG_copy.MOV', 1.9, 0.4, 3.0)        # full delivery on the mound, close
+COPY_DELIVERY = ('clips/IMG_copy.MOV', 1.9, 0.3, 3.0)        # full delivery on the mound, close
 LEGLIFT = (S + 'IMG_8095.mov', 6.7, 5.0, 8.2)               # leg lift, stride, release: the whole sequence
 MOUND_SCREEN = (S + 'IMG_1496.mov', 3.2, 1.6, 4.7)          # delivery off the mound, screen behind
 COACH_WATCH = (S + 'IMG_1498.mov', 3.2, 1.2, 4.5)           # delivery with the coach watching
 BULLPEN = (S + 'IMG_0098.mov', 32.4, 30.8, 34.2)            # bullpen pitch
 COACH_PITCH = (S + 'IMG_2737.mov', 65.5, 64.0, 66.8)        # pitch with the coach standing by
-CLOSE_THROW = (S + 'IMG_2772.mov', 1.2, 0.3, 2.6)           # right behind the arm as he throws hard
+CLOSE_THROW = (S + 'IMG_2772.mov', 1.2, 0.2, 2.7)           # right behind the arm as he throws hard
 BACKPEDAL = (S + 'KASS_backpedal.mov', 1.6, 0.1, 2.2)       # backpedal into a throw
 LONG_TOSS = (S + 'IMG_8115.mov', 3.8, 1.0, 6.3)             # crow-hop throws on the grass
 THROW_0323 = (S + 'IMG_0323.mov', 6.5, 5.55, 7.35)          # throw on the field
@@ -43,32 +45,32 @@ D_THROW1 = (S + 'IMG_3086.mov', 2.5, 1.4, 3.6)              # hop and throw
 D_THROW2 = (S + 'IMG_3086.mov', 6.2, 5.0, 7.35)             # second hop and throw
 D_STICK_THROW1 = (S + 'IMG_3085.mov', 6.2, 5.0, 7.2)        # full throwing motion with the stick
 D_STICK_THROW2 = (S + 'IMG_3085.mov', 11.3, 9.6, 12.25)     # second throwing motion
-D_STICK_PATH1 = (S + 'IMG_3085.mov', 3.6, 2.8, 4.6)         # arm path drill
-D_STICK_PATH2 = (S + 'IMG_3085.mov', 8.4, 7.4, 9.3)         # arm path drill
+D_STICK_PATH1 = (S + 'IMG_3085.mov', 3.6, 2.5, 4.6)         # arm path drill
+D_STICK_PATH2 = (S + 'IMG_3085.mov', 8.4, 7.3, 9.3)         # arm path drill
 D_KNEEL = (S + 'IMG_3081.mov', 1.0, 0.0, 2.25)              # half-kneeling throw
 D_SEATED = (S + 'IMG_3079.mov', 1.6, 0.4, 3.9)              # seated throw: building from the ground up
 
 ADS = {
-    # If your son pitches, know this before spring tryouts
+    # If your son pitches, know this before spring tryouts: opens on the hard throw right behind the arm
     # -> Tryout coaches look for VELOCITY COMMAND CLEAN MECHANICS -> The time to build them IS NOW
-    'a': dict(beat='gen/beat3.mp3', skip=6.0, norm=False,
+    'a': dict(beat='gen/beat3.mp3', skip=4.4, norm=False, cuts=[2.4, 3.8, 5.6, 7.4, 9.0, 10.6, 13.0, 14.8],
               hook="lead=If%20your%20son%20pitches%2C&mid=know%20this%20before&big=spring%20tryouts",
-              shots=[COPY_DELIVERY, LEGLIFT, MOUND_SCREEN, BULLPEN, BANDS, COACH_PITCH, HANDS_ON, CLOSE_THROW]),
+              shots=[CLOSE_THROW, COPY_DELIVERY, LEGLIFT, MOUND_SCREEN, BANDS, COACH_PITCH, HANDS_ON, BULLPEN]),
     # Velocity stuck? Here's how to throw harder
-    # -> Velocity starts low: LEGS · HIPS THEN THE ARM -> Fix the sequence AND THE SPEED FOLLOWS
-    'b': dict(beat='gen/beat-b.mp3', skip=0.8, norm=True,
+    # -> Velocity starts low (crow-hop jumps, sprints): LEGS · HIPS THEN THE ARM -> Fix the sequence (pitching)
+    'b': dict(beat='gen/beat-b.mp3', skip=1.2, norm=True, cuts=[1.6, 3.0, 5.0, 6.8, 8.4, 10.4, 13.0, 14.8],
               hook="lead=Velocity%20stuck%3F&mid=here's%20how%20to&big=throw%20harder",
-              shots=[CLOSE_THROW, BACKPEDAL, LEGLIFT, MOUND_SCREEN, BULLPEN, HANDS_ON, LONG_TOSS, SPRINT]),
+              shots=[CLOSE_THROW, BACKPEDAL, LONG_TOSS, SPRINT, LEGLIFT, HANDS_ON, MOUND_SCREEN, BULLPEN]),
     # Nobody tells parents this about velocity
     # -> More throwing won't fix it: VELOCITY IS BUILT -> It comes from MECHANICS STRENGTH A HEALTHY ARM
-    'c': dict(beat='gen/beat-c1.mp3', skip=4.6, norm=False,
+    'c': dict(beat='gen/beat-c1.mp3', skip=2.7, norm=False,
               hook="lead=Nobody%20tells%20parents&mid=this%20about&big=velocity",
               shots=[COACH_WATCH, THROW_0323, SHUFFLE, BANDS, HANDS_ON, COACH_PITCH, COPY_DELIVERY, LONG_TOSS]),
-    # 99% of big leaguers do this before spring
+    # 99% of big leaguers do this before spring: only its own 4 clips, 7 shots, every cut on a beat
     # -> They build the arm up WEEKS BEFORE THE FIRST PITCH -> With a real plan THROWING · STRENGTH ARM CARE
-    'd': dict(beat='gen/beat-d.mp3', skip=1.1, norm=False,
+    'd': dict(beat='gen/beat-d2a.mp3', skip=0.4, norm=True, cuts=[2.0, 4.0, 6.4, 8.4, 10.4, 12.4, 14.8],
               hook="lead=99%25%20of%20big%20leaguers&mid=do%20this%20before&big=spring",
-              shots=[D_THROW1, D_STICK_THROW1, D_SEATED, D_KNEEL, D_STICK_PATH1, D_STICK_PATH2, D_STICK_THROW2, D_THROW2]),
+              shots=[D_THROW1, D_STICK_THROW1, D_SEATED, D_KNEEL, D_STICK_PATH1, D_STICK_PATH2, D_STICK_THROW2]),
 }
 
 
@@ -106,11 +108,11 @@ def place(shot, length):
 
 def build(v):
     ad = ADS[v]
-    cuts = snap(TEMPLATE, onsets(os.path.join(HERE, ad['beat']), ad['skip']))
+    cuts = snap(ad.get('cuts', TEMPLATE), onsets(os.path.join(HERE, ad['beat']), ad['skip']))
     lens = [round(b - a, 3) for a, b in zip([0] + cuts[:-1], cuts)]
     logo = cuts[-1]
     clips = [place(s, L) for s, L in zip(ad['shots'], lens)]
-    cards = [2.4, 2.0, 2.0]
+    cards = list(CARDS)
     cards.append(round(logo - HOOK - sum(cards), 3))
     print(f'{v}: cuts {cuts}\n   ' + '\n   '.join(clips), flush=True)
     music = ad['beat']
@@ -122,13 +124,15 @@ def build(v):
         base = os.path.join(tmp, 'base.mp4')
         subprocess.run(['python3', 'build-reel.py', *clips, '--music', f"{music}@{ad['skip']}",
                         '--hook', f"hook.html?{ad['hook']}@{HOOK}", '--cards', f'cards-hooks.html?v={v}',
-                        '--card-lens', ','.join(str(c) for c in cards), '-o', base],
+                        '--card-lens', ','.join(str(c) for c in cards), '--badge', BADGE, '-o', base],
                        check=True, stdout=subprocess.DEVNULL)
         end = logo + 3.0
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', base, '-loop', '1', '-t', f'{end:.3f}', '-i', 'motto.png',
                         '-filter_complex',
-                        f'[1:v]format=rgba,fade=in:st={logo + 0.6:.3f}:d=0.3:alpha=1,fade=out:st={logo + 2.6:.3f}:d=0.4:alpha=1[m];'
-                        f'[0:v][m]overlay=0:0:shortest=1[v];[0:a]afade=t=out:st={end - 0.6:.3f}:d=0.6[a]',
+                        f'[1:v]format=rgba,fade=in:st={logo + 0.5:.3f}:d=0.35:alpha=1,fade=out:st={logo + 2.6:.3f}:d=0.4:alpha=1[m];'
+                        # the motto rises 70px into place as it fades in
+                        f"[0:v][m]overlay=x=0:y='70*max(0,1-(t-{logo + 0.5:.3f})/0.4)':shortest=1[v];"
+                        f'[0:a]afade=t=out:st={end - 0.6:.3f}:d=0.6[a]',
                         '-map', '[v]', '-map', '[a]', '-t', f'{end:.3f}', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18',
                         '-preset', 'medium', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
                         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f'spring-ad-{v}.mp4'], check=True)

@@ -54,6 +54,8 @@ def main():
                                    "then fade it out as the first card fades in (cards fit the rest)")
     ap.add_argument("--card-lens", help="seconds each card stays up, e.g. 2.2,2.2,2.2,3.8 "
                                         "(must add up to the clip time after the hook)")
+    ap.add_argument("--badge", help="X,Y: card 4's billboard layer (cards file &part=badge) punches in "
+                                    "0.25s after the card and keeps a slow pulse; X,Y is its centre")
     a = ap.parse_args()
     clips = list(a.clips)
     shots = SHOTS
@@ -120,9 +122,32 @@ def main():
             chains.append(f"[{last}][hk]overlay=x='(W-w)/2':y='430*(1-h/1920)':eof_action=pass[hko]")
             last = "hko"
             o += 1
+        if a.badge:
+            bx, by = (float(v) for v in a.badge.split(","))
+            badge_png = os.path.join(tmp, "badge.png")
+            q = '&' if '?' in a.cards else '?'
+            run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                 "--default-background-color=00000000", "--virtual-time-budget=6000",
+                 "--window-size=1080,1920", f"--screenshot={badge_png}", f"file://{HERE}/{a.cards}{q}card=4&part=badge"])
+            _, b0, b1 = times[-1]
+            b0 += 0.25
+            inputs += ["-loop", "1", "-t", f"{b1:.3f}", "-i", badge_png]
+            # punch in from 135% to 100% in 0.2s, then breathe +-3% every 0.9s
+            sc = (f"if(lt(t,{b0:.3f}),1.35,if(lt(t,{b0 + 0.2:.3f}),1.35-1.75*(t-{b0:.3f}),"
+                  f"1+0.03*sin(2*PI*(t-{b0 + 0.2:.3f})/0.9)))")
+            chains.append(f"[{o}:v]format=rgba,fade=t=in:st={b0:.3f}:d=0.08:alpha=1,"
+                          f"scale=w='trunc(1080*{sc}/2)*2':h='trunc(1920*{sc}/2)*2':eval=frame[bd]")
+            chains.append(f"[{last}][bd]overlay=x='{bx}*(1-w/1080)':y='{by}*(1-h/1920)':"
+                          f"enable='between(t,{b0:.3f},{b1 - 0.001:.3f})'[bdo]")
+            last = "bdo"
+            o += 1
         music, _, skip = (a.music or AUDIO).partition("@")
         inputs += ["-i", OUTRO, "-ss", skip or "0", "-i", music]
-        chains.append(f"[{o}:v]scale=1080:1920,setsar=1,fps=30[out]")
+        # logo ending lands with a hit: white flash and a zoom punch from 135% down to 100% in 0.35s
+        zs = "(1+0.35*max(0,1-t/0.35))"
+        chains.append(f"[{o}:v]scale=1080:1920,setsar=1,fps=30,"
+                      f"scale=w='trunc(1080*{zs}/2)*2':h='trunc(1920*{zs}/2)*2':eval=frame,crop=1080:1920,"
+                      f"fade=t=in:st=0:d=0.3:color=white[out]")
         chains.append(f"[{last}][out]concat=n=2:v=1:a=0[v]")
         # beat for the clip section, then the sound logo exactly on the logo cut
         # Short cut: jump from the 9.62s drum hit to the identical 14.02s hit in v4, so the
