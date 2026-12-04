@@ -36,7 +36,7 @@ CLOSE_THROW = (S + 'IMG_2772.mov', 1.2, 0.2, 2.7)           # right behind the a
 BACKPEDAL = (S + 'KASS_backpedal.mov', 1.6, 0.1, 2.2)       # backpedal into a throw
 LONG_TOSS = (S + 'IMG_8115.mov', 3.8, 1.0, 6.3)             # crow-hop throws on the grass
 THROW_0323 = (S + 'IMG_0323.mov', 6.5, 5.55, 7.35)          # throw on the field
-SHUFFLE = (S + 'IMG_0613.mov', 5.6, 4.0, 7.4)               # side shuffle drill (athletic base)
+SHUFFLE = (S + 'IMG_0613.mov', 6.8, 5.6, 8.0)               # shuffle, both drop low, explode into the sprint
 SPRINT = (S + 'IMG_0613.mov', 10.0, 9.0, 11.9)              # sprints
 BANDS = (S + 'IMG_9898.mov', 3.0, 0.3, 6.2)                 # band arm care
 HANDS_ON = (S + 'IMG_4651.mov', 11.0, 6.2, 16.0)            # coach hands-on with an arm care drill
@@ -49,6 +49,7 @@ D_STICK_PATH1 = (S + 'IMG_3085.mov', 3.6, 2.5, 4.6)         # arm path drill
 D_STICK_PATH2 = (S + 'IMG_3085.mov', 8.4, 7.3, 9.3)         # arm path drill
 D_KNEEL = (S + 'IMG_3081.mov', 1.0, 0.0, 2.25)              # half-kneeling throw
 D_SEATED = (S + 'IMG_3079.mov', 1.6, 0.4, 3.9)              # seated throw: building from the ground up
+D_FACE = (S + 'IMG_2772_face_zoom.mov', 3.6, 0.0, 3.6)      # throw, then he turns to the camera (zoom baked in); ends on his face
 
 ADS = {
     # If your son pitches, know this before spring tryouts: opens on the hard throw right behind the arm
@@ -70,9 +71,11 @@ ADS = {
               shots=[COACH_WATCH, THROW_0323, SHUFFLE, BANDS, HANDS_ON, COACH_PITCH, COPY_DELIVERY, LONG_TOSS]),
     # 99% of big leaguers do this before spring: only its own 4 clips, 7 shots, every cut on a beat
     # -> They build the arm up WEEKS BEFORE THE FIRST PITCH -> With a real plan THROWING · STRENGTH ARM CARE
-    'd': dict(beat='gen/beat-d2a.mp3', skip=0.4, norm=True, cuts=[2.0, 4.0, 6.4, 8.4, 10.4, 12.4, 14.8],
+    # opens on the face clip for the whole hook; text changes on cuts; the drop (12.4) cuts to the last throw
+    'd': dict(beat='gen/beat-d2a.mp3', skip=0.4, norm=True, cuts=[3.0, 4.4, 5.8, 7.1, 8.4, 10.6, 12.4, 14.8],
+              card_cuts=[0, 2, 4, 5],
               hook="lead=99%25%20of%20big%20leaguers&mid=do%20this%20before&big=spring",
-              shots=[D_THROW1, D_STICK_THROW1, D_SEATED, D_KNEEL, D_STICK_PATH1, D_STICK_PATH2, D_STICK_THROW2]),
+              shots=[D_FACE, D_THROW1, D_STICK_THROW1, D_SEATED, D_KNEEL, D_THROW2, D_STICK_PATH2, D_STICK_THROW2]),
     # Holiday Special: same look as the Spring ads, its own beat; the beat's drop lands on the Holiday Special card
     'h': dict(beat='gen/beat-d2b.mp3', skip=0.6, norm=False,
               cuts=[1.6, 3.0, 4.4, 5.8, 7.2, 8.6, 10.9, 12.9, 14.8], card_cuts=[1, 3, 5, 6],
