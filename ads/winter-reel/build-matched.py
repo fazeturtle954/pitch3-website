@@ -77,7 +77,7 @@ ADS = {
     'd': dict(beat='gen/beat-d2a.mp3', skip=0.4, norm=True, cuts=[3.6, 5.0, 6.4, 7.8, 9.2, 10.6, 12.0, 14.0, 15.8],
               card_cuts=[0, 2, 4, 6],
               hook="lead=99%25%20of%20big%20leaguers&mid=do%20this%20before&big=spring",
-              shots=[D_FACE, D_THROW1, D_STICK_THROW1, D_SEATED, D_KNEEL, D_THROW2, D_STICK_PATH2, D_STICK_THROW2, D_STICK_PATH1]),
+              shots=[D_FACE, D_THROW1, D_STICK_THROW1, D_SEATED, D_KNEEL, COACH_PITCH, D_STICK_PATH2, BULLPEN, D_STICK_PATH1]),
     # Holiday Special: same look as the Spring ads, its own beat; the beat's drop lands on the Holiday Special card
     'h': dict(beat='gen/beat-d2b.mp3', skip=0.6, norm=False,
               cuts=[1.6, 3.0, 4.4, 5.8, 7.2, 8.6, 10.9, 12.9, 14.8], card_cuts=[1, 3, 5, 6],
