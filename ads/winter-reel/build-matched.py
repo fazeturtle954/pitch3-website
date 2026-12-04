@@ -54,9 +54,11 @@ D_FACE = (S + 'IMG_2772_face_zoom.mov', 3.63, 0.0, 3.633)      # throw, then he 
 ADS = {
     # If your son pitches, know this before spring tryouts: opens on the hard throw right behind the arm
     # -> Tryout coaches look for VELOCITY COMMAND CLEAN MECHANICS -> The time to build them IS NOW
-    'a': dict(beat='gen/beat3.mp3', skip=4.4, norm=False, cuts=[2.4, 3.8, 5.6, 7.4, 9.0, 10.6, 13.0, 14.8],
-              hook="lead=If%20your%20son%20pitches%2C&mid=know%20this%20before&big=spring%20tryouts",
-              shots=[CLOSE_THROW, COPY_DELIVERY, LEGLIFT, MOUND_SCREEN, BANDS, COACH_PITCH, HANDS_ON, BULLPEN]),
+    # 'before' is boxed in the hook; each card about 3s, changing on a cut
+    'a': dict(beat='gen/beat3.mp3', skip=2.0, norm=False, cuts=[2.4, 3.6, 5.2, 6.8, 8.4, 10.0, 12.8, 14.6, 16.6],
+              card_cuts=[1, 3, 5, 6],
+              hook="lead=If%20your%20son%20pitches%2C&mid=know%20this%20before&big=spring%20tryouts&em=before",
+              shots=[CLOSE_THROW, COPY_DELIVERY, LEGLIFT, MOUND_SCREEN, BANDS, HANDS_ON, COACH_PITCH, BULLPEN, LONG_TOSS]),
     # Velocity stuck? Here's how to throw harder
     # -> Velocity starts low (crow-hop jumps, sprints): LEGS · HIPS THEN THE ARM -> Fix the sequence (pitching)
     # Text changes sit on cuts (card_cuts) and each card gets about 3s; one long shot per card in the middle
@@ -77,7 +79,7 @@ ADS = {
     'd': dict(beat='gen/beat-d2a.mp3', skip=0.0, norm=True, cuts=[3.6, 5.0, 6.4, 8.0, 9.6, 11.0, 12.4, 14.2, 16.2],
               card_cuts=[0, 2, 4, 6],
               hook="lead=99%25%20of%20big%20leaguers&mid=do%20this%20before&big=spring",
-              shots=[D_FACE, D_THROW1, D_STICK_THROW1, D_SEATED, D_KNEEL, COACH_PITCH, D_STICK_PATH2, BULLPEN, D_STICK_PATH1]),
+              shots=[D_FACE, D_THROW1, D_STICK_THROW1, D_SEATED, D_KNEEL, COACH_PITCH, MOUND_SCREEN, BULLPEN, LEGLIFT]),  # every clip file used once
     # Holiday Special: same look as the Spring ads, its own beat; the beat's drop lands on the Holiday Special card
     'h': dict(beat='gen/beat-d2b.mp3', skip=0.6, norm=False,
               cuts=[1.6, 3.0, 4.4, 5.8, 7.2, 8.6, 10.9, 12.9, 14.8], card_cuts=[1, 3, 5, 6],

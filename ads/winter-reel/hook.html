@@ -22,6 +22,10 @@
   .caps { font-family:Cinzel, serif; font-weight:900; letter-spacing:.03em; line-height:1.08; }
   .know { font-size:84px; }
   .big { font-size:106px; color:#6ec1ff; }
+  /* one word of the hook boxed like the Free evaluation billboard: &em=before */
+  .em { display:inline-block; margin:10px 0 22px; padding:6px 22px 0; border-radius:14px; font-size:1.2em;
+    background:#6ec1ff; color:#071426; border:6px solid #fff; transform:rotate(-3deg);
+    -webkit-text-stroke:0; text-shadow:none; box-shadow:0 0 0 6px #071426, 0 10px 28px rgba(0,0,0,.55); }
 </style>
 </head>
 <body>
@@ -36,6 +40,17 @@
   // other hooks: hook.html?lead=...&mid=...&big=...  (defaults above are the original hook)
   var q = new URLSearchParams(location.search);
   ['lead', 'mid', 'big'].forEach(function (k) { if (q.get(k)) document.getElementById(k).textContent = q.get(k); });
+  var em = q.get('em');
+  if (em) ['mid', 'big'].forEach(function (k) {
+    var el = document.getElementById(k), i = el.textContent.toLowerCase().indexOf(em.toLowerCase());
+    if (i < 0) return;
+    var t = el.textContent;
+    el.innerHTML = '';
+    el.append(t.slice(0, i));
+    var sp = document.createElement('span'); sp.className = 'em'; sp.textContent = t.slice(i, i + em.length);
+    el.append(document.createElement('br'), sp);
+    if (t.slice(i + em.length).trim()) el.append(t.slice(i + em.length));
+  });
 </script>
 </body>
 </html>
