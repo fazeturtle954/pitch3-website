@@ -50,6 +50,10 @@ def main():
     ap.add_argument("--cards", default="cards.html", help="card wording file in this folder")
     ap.add_argument("--music", help="use this track instead of the v4 beat: PATH or PATH@seconds-to-skip "
                                     "(line its big hit up with the logo cut)")
+    ap.add_argument("--hook", help="HTML@seconds: show this caption alone from the start for that long, "
+                                   "then fade it out as the first card fades in (cards fit the rest)")
+    ap.add_argument("--card-lens", help="seconds each card stays up, e.g. 2.2,2.2,2.2,3.8 "
+                                        "(must add up to the clip time after the hook)")
     a = ap.parse_args()
     clips = list(a.clips)
     shots = SHOTS
@@ -70,6 +74,8 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp:
         cards = render_cards(tmp, a.cards)
+        hook_html, _, hook_len = (a.hook or "").partition("@")
+        hook_len = float(hook_len or 0)
         inputs, chains = [], []
         for i, (spec, dur, sp) in enumerate(zip(clips, shots, speeds)):
             path, _, start = spec.rpartition("@") if "@" in spec else (spec, "", "")
@@ -81,13 +87,39 @@ def main():
         k = len(shots)
         chains.append("".join(f"[v{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0[base]")
         last = "base"
-        f = total / 15.1                    # shorter cut: cards scale to fit
-        for j, (n, t0, t1) in enumerate(CARDS):
-            t0, t1 = t0 * f, t1 * f
-            inputs += ["-i", cards[j]]
-            chains.append(f"[{last}][{k + j}:v]overlay=0:0:enable='between(t,{t0},{t1 - 0.001})'[o{j}]")
+        f = (total - hook_len) / 15.1       # shorter cut or a hook up front: cards scale to fit
+        if a.card_lens:
+            lens = [float(x) for x in a.card_lens.split(",")]
+            if abs(sum(lens) - (total - hook_len)) > 0.01:
+                sys.exit(f"card lengths add up to {sum(lens):.2f}s, need {total - hook_len:.2f}s")
+            edges = [hook_len + sum(lens[:i]) for i in range(len(lens) + 1)]
+            times = [(n, edges[i], edges[i + 1]) for i, (n, _, _) in enumerate(CARDS)]
+        else:
+            times = [(n, hook_len + t0 * f, hook_len + t1 * f) for n, t0, t1 in CARDS]
+        for j, (n, t0, t1) in enumerate(times):
+            if j == 0 and hook_len:         # first card fades in as the hook fades out
+                inputs += ["-loop", "1", "-t", f"{t1:.3f}", "-i", cards[j]]
+                chains.append(f"[{k + j}:v]format=rgba,fade=t=in:st={t0:.3f}:d=0.3:alpha=1[c0]")
+                chains.append(f"[{last}][c0]overlay=0:0:enable='between(t,{t0 - 0.2:.3f},{t1 - 0.001:.3f})'[o{j}]")
+            else:
+                inputs += ["-i", cards[j]]
+                chains.append(f"[{last}][{k + j}:v]overlay=0:0:enable='between(t,{t0},{t1 - 0.001})'[o{j}]")
             last = f"o{j}"
         o = k + len(CARDS)
+        if hook_len:
+            hook_png = os.path.join(tmp, "hook.png")
+            run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                 "--default-background-color=00000000", "--virtual-time-budget=6000",
+                 "--window-size=1080,1920", f"--screenshot={hook_png}", f"file://{HERE}/{hook_html}"])
+            inputs += ["-loop", "1", "-t", f"{hook_len + 0.1:.3f}", "-i", hook_png]
+            # pop in: starts 12% larger and settles over 0.25s, anchored on the text (y about 430)
+            pop = "if(lt(t,0.25),1.12-0.48*t,1)"
+            chains.append(f"[{o}:v]format=rgba,fade=t=in:st=0:d=0.15:alpha=1,"
+                          f"fade=t=out:st={hook_len - 0.3:.3f}:d=0.3:alpha=1,"
+                          f"scale=w='trunc(1080*{pop}/2)*2':h='trunc(1920*{pop}/2)*2':eval=frame[hk]")
+            chains.append(f"[{last}][hk]overlay=x='(W-w)/2':y='430*(1-h/1920)':eof_action=pass[hko]")
+            last = "hko"
+            o += 1
         music, _, skip = (a.music or AUDIO).partition("@")
         inputs += ["-i", OUTRO, "-ss", skip or "0", "-i", music]
         chains.append(f"[{o}:v]scale=1080:1920,setsar=1,fps=30[out]")

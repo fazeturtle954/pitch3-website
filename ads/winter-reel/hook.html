@@ -1,20 +1,41 @@
 <!DOCTYPE html>
-<!-- Hook caption for the top of the reel's first seconds (TikTok-style).
-     Rendered to a transparent 1080x1920 PNG and laid over winter-reel-v18.mp4. -->
+<!-- Hook for the reel's first 3 seconds, shown alone before the title cards.
+     Same fonts, blue and bold navy outline as the reel's own titles (cards.html) so it belongs to the video.
+     Sits over the sky above the pitcher. Rendered to a transparent 1080x1920 PNG by
+     build-reel.py --hook hook.html@3.0, which pops it in and fades it out. -->
 <html>
 <head>
 <meta charset="UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@900&family=Playfair+Display:ital,wght@1,900&display=block" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { width:1080px; height:1920px; background:transparent; overflow:hidden; }
-  .hook { position:absolute; top:250px; left:70px; right:70px; text-align:center;
-    font-family:Inter, -apple-system, sans-serif; font-weight:800; font-size:74px; line-height:1.18; color:#111; }
-  .hook span { background:#fff; padding:6px 22px; border-radius:14px;
-    -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .shade { position:absolute; top:0; left:0; right:0; height:900px;
+    background:linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,.28) 50%, rgba(0,0,0,0) 100%); }
+  .hook { position:absolute; top:190px; left:30px; right:30px; text-align:center; color:#fff;
+    -webkit-text-stroke:10px #071426; paint-order:stroke fill;
+    text-shadow:0 6px 20px rgba(0,0,0,.55); }
+  .lead { font-family:'Playfair Display', serif; font-style:italic; font-weight:900;
+    font-size:96px; line-height:1.1; }
+  .rule { width:140px; height:7px; margin:30px auto 30px; background:#6ec1ff; border-radius:4px;
+    box-shadow:0 0 0 4px #071426, 0 4px 12px rgba(0,0,0,.45); }
+  .caps { font-family:Cinzel, serif; font-weight:900; letter-spacing:.03em; line-height:1.08; }
+  .know { font-size:84px; }
+  .big { font-size:106px; color:#6ec1ff; }
 </style>
 </head>
 <body>
-  <div class="hook"><span>If your son pitches,<br>know this before<br>spring tryouts</span></div>
+  <div class="shade"></div>
+  <div class="hook">
+    <div class="lead" id="lead">If your son pitches,</div>
+    <div class="rule"></div>
+    <div class="caps know" id="mid">know this before</div>
+    <div class="caps big" id="big">spring tryouts</div>
+  </div>
+<script>
+  // other hooks: hook.html?lead=...&mid=...&big=...  (defaults above are the original hook)
+  var q = new URLSearchParams(location.search);
+  ['lead', 'mid', 'big'].forEach(function (k) { if (q.get(k)) document.getElementById(k).textContent = q.get(k); });
+</script>
 </body>
 </html>
