@@ -54,6 +54,8 @@ def main():
                                    "then fade it out as the first card fades in (cards fit the rest)")
     ap.add_argument("--card-lens", help="seconds each card stays up, e.g. 2.2,2.2,2.2,3.8 "
                                         "(must add up to the clip time after the hook)")
+    ap.add_argument("--black-after", type=float, help="seconds after the last card appears: the clips fade to black "
+                                                       "behind it so the card reads on black until the logo")
     ap.add_argument("--badge", help="X,Y: card 4's billboard layer (cards file &part=badge) punches in "
                                     "0.25s after the card and keeps a slow pulse; X,Y is its centre")
     a = ap.parse_args()
@@ -98,6 +100,10 @@ def main():
             times = [(n, edges[i], edges[i + 1]) for i, (n, _, _) in enumerate(CARDS)]
         else:
             times = [(n, hook_len + t0 * f, hook_len + t1 * f) for n, t0, t1 in CARDS]
+        if a.black_after is not None:
+            tb = times[-1][1] + a.black_after
+            chains[-1] = chains[-1].replace("[base]", "[base0]")
+            chains.append(f"[base0]fade=t=out:st={tb:.3f}:d=0.45[base]")
         for j, (n, t0, t1) in enumerate(times):
             if j == 0 and hook_len:         # first card fades in as the hook fades out
                 inputs += ["-loop", "1", "-t", f"{t1:.3f}", "-i", cards[j]]
@@ -145,9 +151,10 @@ def main():
         inputs += ["-i", OUTRO, "-ss", skip or "0", "-i", music]
         # logo ending lands with a hit: white flash and a zoom punch from 135% down to 100% in 0.35s
         zs = "(1+0.35*max(0,1-t/0.35))"
+        # the outro's own fade-out (after 2.4s) is cut; its logo frame is held so the motto can come in later
         chains.append(f"[{o}:v]scale=1080:1920,setsar=1,fps=30,"
                       f"scale=w='trunc(1080*{zs}/2)*2':h='trunc(1920*{zs}/2)*2':eval=frame,crop=1080:1920,"
-                      f"fade=t=in:st=0:d=0.3:color=white[out]")
+                      f"fade=t=in:st=0:d=0.3:color=white,trim=duration=2.4,tpad=stop_mode=clone:stop_duration=1.2[out]")
         chains.append(f"[{last}][out]concat=n=2:v=1:a=0[v]")
         # beat for the clip section, then the sound logo exactly on the logo cut
         # Short cut: jump from the 9.62s drum hit to the identical 14.02s hit in v4, so the

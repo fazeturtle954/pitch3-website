@@ -142,14 +142,14 @@ def build(v):
         base = os.path.join(tmp, 'base.mp4')
         subprocess.run(['python3', 'build-reel.py', *clips, '--music', f"{music}@{ad['skip']}",
                         '--hook', f"hook.html?{ad['hook']}@{hook}", '--cards', f'cards-hooks.html?v={v}',
-                        '--card-lens', ','.join(str(c) for c in cards), '--badge', BADGE, '-o', base],
+                        '--card-lens', ','.join(str(c) for c in cards), '--badge', BADGE, '--black-after', '0.8', '-o', base],
                        check=True, stdout=subprocess.DEVNULL)
-        end = logo + 3.0
+        end = logo + 3.6   # logo, then the motto about a second later
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', base, '-loop', '1', '-t', f'{end:.3f}', '-i', 'motto.png',
                         '-filter_complex',
-                        f'[1:v]format=rgba,fade=in:st={logo + 0.5:.3f}:d=0.35:alpha=1,fade=out:st={logo + 2.6:.3f}:d=0.4:alpha=1[m];'
+                        f'[1:v]format=rgba,fade=in:st={logo + 1.1:.3f}:d=0.35:alpha=1,fade=out:st={logo + 3.2:.3f}:d=0.4:alpha=1[m];'
                         # the motto rises 70px into place as it fades in
-                        f"[0:v][m]overlay=x=0:y='70*max(0,1-(t-{logo + 0.5:.3f})/0.4)':shortest=1[v];"
+                        f"[0:v][m]overlay=x=0:y='70*max(0,1-(t-{logo + 1.1:.3f})/0.4)':shortest=1,fade=t=out:st={end - 0.45:.3f}:d=0.45[v];"
                         f'[0:a]afade=t=out:st={end - 0.6:.3f}:d=0.6[a]',
                         '-map', '[v]', '-map', '[a]', '-t', f'{end:.3f}', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18',
                         '-preset', 'medium', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
