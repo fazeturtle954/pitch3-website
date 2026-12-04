@@ -67,7 +67,12 @@
     d: ['<div class="script s1">They build the arm up</div>' + R +
         '<div class="caps blue c1">WEEKS BEFORE<br>THE FIRST PITCH</div>',
         '<div class="script s1">With a real plan</div>' + R +
-        '<div class="caps blue c2">THROWING · STRENGTH<br>ARM CARE</div>']
+        '<div class="caps blue c2">THROWING · STRENGTH<br>ARM CARE</div>'],
+    // Holiday Special reel (hook: Holiday Special, pitching program, Dec 7 - Jan 9)
+    h: ['<div class="script s1">Over the holiday break</div>' + R +
+        '<div class="caps blue c2">VELOCITY · MECHANICS<br>ARM CARE · STRENGTH</div>',
+        '<div class="script s1">1 or 2 days a week</div>' + R +
+        '<div class="caps blue c1">AGES 9 &amp; UP</div>']
   };
   var PROGRAM = [
     '<div class="script s1">PITCH3 has coached</div>' + R +
@@ -79,6 +84,8 @@
   ];
   var q = new URLSearchParams(location.search);
   var v = q.get('v') || 'a', n = +(q.get('card') || 1);
+  if (v === 'h') PROGRAM[1] = PROGRAM[1].replace('Spring Ready', 'Holiday Special')
+                                        .replace('SMALL GROUPS · AGES 9+', 'PITCHING PROGRAM');
   document.getElementById('card').innerHTML = n <= 2 ? PAYOFF[v][n - 1] : PROGRAM[n - 3];
   // card 4: the billboard is drawn on its own layer (part=badge); the card keeps its space (part=card)
   document.body.className = 'part-' + (q.get('part') || 'card');

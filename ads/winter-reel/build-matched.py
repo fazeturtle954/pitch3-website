@@ -27,8 +27,8 @@ HOOK = 3.0
 
 # ---- every usable moment we have, by what it shows ----
 COPY_DELIVERY = ('clips/IMG_copy.MOV', 1.9, 0.3, 3.0)        # full delivery on the mound, close
-LEGLIFT = (S + 'IMG_8095.mov', 6.7, 5.0, 8.2)               # leg lift, stride, release: the whole sequence
-MOUND_SCREEN = (S + 'IMG_1496.mov', 3.2, 1.6, 4.7)          # delivery off the mound, screen behind
+LEGLIFT = (S + 'IMG_8095.mov', 6.7, 4.8, 8.25)               # leg lift, stride, release: the whole sequence
+MOUND_SCREEN = (S + 'IMG_1496.mov', 3.2, 1.4, 4.75)          # delivery off the mound, screen behind
 COACH_WATCH = (S + 'IMG_1498.mov', 3.2, 1.2, 4.5)           # delivery with the coach watching
 BULLPEN = (S + 'IMG_0098.mov', 32.4, 30.8, 34.2)            # bullpen pitch
 COACH_PITCH = (S + 'IMG_2737.mov', 65.5, 64.0, 66.8)        # pitch with the coach standing by
@@ -58,9 +58,11 @@ ADS = {
               shots=[CLOSE_THROW, COPY_DELIVERY, LEGLIFT, MOUND_SCREEN, BANDS, COACH_PITCH, HANDS_ON, BULLPEN]),
     # Velocity stuck? Here's how to throw harder
     # -> Velocity starts low (crow-hop jumps, sprints): LEGS · HIPS THEN THE ARM -> Fix the sequence (pitching)
-    'b': dict(beat='gen/beat-b.mp3', skip=1.2, norm=True, cuts=[1.6, 3.0, 5.0, 6.8, 8.4, 10.4, 13.0, 14.8],
+    # Text changes sit on cuts (card_cuts) and each card gets about 3s; one long shot per card in the middle
+    'b': dict(beat='gen/beat-b.mp3', skip=0.2, norm=True, cuts=[1.6, 3.0, 4.6, 6.0, 9.2, 12.2, 14.0, 15.8],
+              card_cuts=[1, 3, 4, 5],
               hook="lead=Velocity%20stuck%3F&mid=here's%20how%20to&big=throw%20harder",
-              shots=[CLOSE_THROW, BACKPEDAL, LONG_TOSS, SPRINT, LEGLIFT, HANDS_ON, MOUND_SCREEN, BULLPEN]),
+              shots=[CLOSE_THROW, BACKPEDAL, LONG_TOSS, SPRINT, LEGLIFT, MOUND_SCREEN, HANDS_ON, BULLPEN]),
     # Nobody tells parents this about velocity
     # -> More throwing won't fix it: VELOCITY IS BUILT -> It comes from MECHANICS STRENGTH A HEALTHY ARM
     'c': dict(beat='gen/beat-c1.mp3', skip=2.7, norm=False,
@@ -71,6 +73,11 @@ ADS = {
     'd': dict(beat='gen/beat-d2a.mp3', skip=0.4, norm=True, cuts=[2.0, 4.0, 6.4, 8.4, 10.4, 12.4, 14.8],
               hook="lead=99%25%20of%20big%20leaguers&mid=do%20this%20before&big=spring",
               shots=[D_THROW1, D_STICK_THROW1, D_SEATED, D_KNEEL, D_STICK_PATH1, D_STICK_PATH2, D_STICK_THROW2]),
+    # Holiday Special: same look as the Spring ads, its own beat; the beat's drop lands on the Holiday Special card
+    'h': dict(beat='gen/beat-d2b.mp3', skip=0.6, norm=False,
+              cuts=[1.6, 3.0, 4.4, 5.8, 7.2, 8.6, 10.9, 12.9, 14.8], card_cuts=[1, 3, 5, 6],
+              hook="lead=Holiday%20Special&mid=pitching%20program&big=Dec%207%20%E2%80%93%20Jan%209",
+              shots=[COPY_DELIVERY, MOUND_SCREEN, LEGLIFT, BANDS, COACH_WATCH, LONG_TOSS, COACH_PITCH, HANDS_ON, BULLPEN]),
 }
 
 
@@ -112,8 +119,14 @@ def build(v):
     lens = [round(b - a, 3) for a, b in zip([0] + cuts[:-1], cuts)]
     logo = cuts[-1]
     clips = [place(s, L) for s, L in zip(ad['shots'], lens)]
-    cards = list(CARDS)
-    cards.append(round(logo - HOOK - sum(cards), 3))
+    hook = HOOK
+    if 'card_cuts' in ad:   # each card starts exactly on one of the cuts
+        edges = [cuts[i] for i in ad['card_cuts']] + [logo]
+        hook = edges[0]
+        cards = [round(y - x, 3) for x, y in zip(edges, edges[1:])]
+    else:
+        cards = list(CARDS)
+        cards.append(round(logo - HOOK - sum(cards), 3))
     print(f'{v}: cuts {cuts}\n   ' + '\n   '.join(clips), flush=True)
     music = ad['beat']
     with tempfile.TemporaryDirectory() as tmp:
@@ -123,7 +136,7 @@ def build(v):
                             'dynaudnorm=f=200:g=31:p=0.9', music], check=True)
         base = os.path.join(tmp, 'base.mp4')
         subprocess.run(['python3', 'build-reel.py', *clips, '--music', f"{music}@{ad['skip']}",
-                        '--hook', f"hook.html?{ad['hook']}@{HOOK}", '--cards', f'cards-hooks.html?v={v}',
+                        '--hook', f"hook.html?{ad['hook']}@{hook}", '--cards', f'cards-hooks.html?v={v}',
                         '--card-lens', ','.join(str(c) for c in cards), '--badge', BADGE, '-o', base],
                        check=True, stdout=subprocess.DEVNULL)
         end = logo + 3.0
