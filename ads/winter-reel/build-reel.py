@@ -38,7 +38,7 @@ def render_cards(tmp, cards_file="cards.html"):
         run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
              "--default-background-color=00000000", "--virtual-time-budget=6000",
              "--window-size=1080,1920", f"--screenshot={out}",
-             f"file://{HERE}/{cards_file}?card={n}"])
+             f"file://{HERE}/{cards_file}{'&' if '?' in cards_file else '?'}card={n}"])
         paths.append(out)
     return paths
 
