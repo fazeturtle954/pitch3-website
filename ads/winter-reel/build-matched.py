@@ -47,8 +47,8 @@ D_STICK_THROW1 = (S + 'IMG_3085.mov', 6.2, 5.0, 7.2)        # full throwing moti
 D_STICK_THROW2 = (S + 'IMG_3085.mov', 11.3, 9.6, 12.25)     # second throwing motion
 D_STICK_PATH1 = (S + 'IMG_3085.mov', 3.6, 2.5, 4.6)         # arm path drill
 D_STICK_PATH2 = (S + 'IMG_3085.mov', 8.4, 7.3, 9.3)         # arm path drill
-D_KNEEL = (S + 'IMG_3081.mov', 1.0, 0.0, 2.25)              # half-kneeling throw
-D_SEATED = (S + 'IMG_3079.mov', 1.6, 0.4, 3.9)              # seated throw: building from the ground up
+D_KNEEL = (S + 'IMG_3081.mov', 1.95, 0.6, 2.3)              # half-kneeling throw
+D_SEATED = (S + 'IMG_3079.mov', 2.35, 1.2, 3.4)              # seated throw: building from the ground up
 D_FACE = (S + 'IMG_2772_face_zoom.mov', 3.63, 0.0, 3.633)      # throw, then he turns to the camera (zoom baked in); ends on his face
 
 ADS = {
@@ -74,7 +74,7 @@ ADS = {
     # -> They build the arm up WEEKS BEFORE THE FIRST PITCH -> With a real plan THROWING · STRENGTH ARM CARE
     # opens on the face clip for the whole hook; text changes on cuts; the drop (12.4) cuts to the last throw
     # the face clip plays to its last frame (3.6s); the beat's drop (video 12.0) starts the Spring Ready card
-    'd': dict(beat='gen/beat-d2a.mp3', skip=0.4, norm=True, cuts=[3.6, 5.0, 6.4, 7.8, 9.2, 10.6, 12.0, 14.0, 15.8],
+    'd': dict(beat='gen/beat-d2a.mp3', skip=0.0, norm=True, cuts=[3.6, 5.0, 6.4, 8.0, 9.6, 11.0, 12.4, 14.2, 16.2],
               card_cuts=[0, 2, 4, 6],
               hook="lead=99%25%20of%20big%20leaguers&mid=do%20this%20before&big=spring",
               shots=[D_FACE, D_THROW1, D_STICK_THROW1, D_SEATED, D_KNEEL, COACH_PITCH, D_STICK_PATH2, BULLPEN, D_STICK_PATH1]),
