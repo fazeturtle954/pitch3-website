@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 S = 'clips/sdr/'
 TEMPLATE = [1.8, 3.4, 5.4, 7.4, 9.0, 10.6, 13.2, 14.8]  # cut times; the last one is the logo
 CARDS = [2.8, 2.4, 2.4]   # first 3 text cards; the Spring Ready card gets the rest (about 4.2s)
-BADGE = '541,1334'        # centre of the Free evaluation billboard on the Spring Ready card
+BADGE = '541,1150'        # centre of the Holiday Special billboard on card 1 (the offer, right after the hook)
 HOOK = 3.0
 
 # ---- every usable moment we have, by what it shows ----
@@ -83,7 +83,7 @@ ADS = {
     # Holiday Special: same look as the Spring ads, its own beat; the beat's drop lands on the Holiday Special card
     'h': dict(beat='gen/beat-d2b.mp3', skip=0.6, norm=False,
               cuts=[1.6, 3.0, 4.4, 5.8, 7.2, 8.6, 10.9, 12.9, 14.8], card_cuts=[1, 3, 5, 6],
-              hook="lead=Holiday%20Special&mid=pitching%20program&big=Dec%207%20%E2%80%93%20Jan%209",
+              hook="lead=Keep%20him%20throwing&mid=over%20the&big=holidays",
               shots=[COPY_DELIVERY, MOUND_SCREEN, LEGLIFT, BANDS, COACH_WATCH, LONG_TOSS, COACH_PITCH, HANDS_ON, BULLPEN]),
 }
 
@@ -120,14 +120,28 @@ def place(shot, length):
     return f'{f}@{s:.3f}+{length:.3f}'
 
 
+# no-text versions are shorter, and differ in length from each other to test what holds attention:
+# h: 4 shots (about 10s with the logo ending), c: 5 shots (about 13s); the text versions run about 19-20s
+NOTEXT_SHOTS = {'h': 4, 'c': 5}
+
+
 def build(v):
-    ad = ADS[v]
+    # "cn" = ad c with no text on screen at all (no hook, no cards): same clips and beat,
+    # the caption carries the words; it still ends on the logo, motto, Instagram and location
+    notext = v.endswith('n')
+    ad = ADS[v[0]]
     cuts = snap(ad.get('cuts', TEMPLATE), onsets(os.path.join(HERE, ad['beat']), ad['skip']))
+    if notext:   # shorter cut: only the first shots, the logo lands on the next cut
+        cuts = cuts[:NOTEXT_SHOTS[v[0]]]
     lens = [round(b - a, 3) for a, b in zip([0] + cuts[:-1], cuts)]
     logo = cuts[-1]
     clips = [place(s, L) for s, L in zip(ad['shots'], lens)]
     hook = HOOK
-    if 'card_cuts' in ad:   # each card starts exactly on one of the cuts
+    if notext:   # no hook; four blank cards just fill the clip time
+        hook = 0
+        cards = [round(logo / 4, 3)] * 3
+        cards.append(round(logo - sum(cards), 3))
+    elif 'card_cuts' in ad:   # each card starts exactly on one of the cuts
         edges = [cuts[i] for i in ad['card_cuts']] + [logo]
         hook = edges[0]
         cards = [round(y - x, 3) for x, y in zip(edges, edges[1:])]
@@ -143,8 +157,12 @@ def build(v):
                             'dynaudnorm=f=200:g=31:p=0.9', music], check=True)
         base = os.path.join(tmp, 'base.mp4')
         subprocess.run(['python3', 'build-reel.py', *clips, '--music', f"{music}@{ad['skip']}",
-                        '--hook', f"hook.html?{ad['hook']}@{hook}", '--cards', f'cards-hooks.html?v={v}',
-                        '--card-lens', ','.join(str(c) for c in cards), '--badge', BADGE, '--black-after', '0.8', '--hold', '1.6', '-o', base],
+                        *(['--cards', 'cards-hooks.html?blank=1', '--card-lens', ','.join(str(round(c, 3)) for c in [hook + cards[0]] + cards[1:])]
+                          if notext else
+                          ['--hook', f"hook.html?{ad['hook']}@{hook}", '--cards', f'cards-hooks.html?v={v}',
+                           '--card-lens', ','.join(str(c) for c in cards), '--badge', BADGE, '--badge-card', '1',
+                           '--black-after', '0.8']),
+                        '--hold', '1.6', '-o', base],
                        check=True, stdout=subprocess.DEVNULL)
         end = logo + 4.0   # logo, the motto about a second later, then the Instagram + location line
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', base, '-loop', '1', '-t', f'{end:.3f}', '-i', 'motto.png', '-loop', '1', '-t', f'{end:.3f}', '-i', 'social.png',

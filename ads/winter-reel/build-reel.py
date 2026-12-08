@@ -57,7 +57,8 @@ def main():
     ap.add_argument("--hold", type=float, default=1.2, help="seconds to hold the last logo frame")
     ap.add_argument("--black-after", type=float, help="seconds after the last card appears: the clips fade to black "
                                                        "behind it so the card reads on black until the logo")
-    ap.add_argument("--badge", help="X,Y: card 4's billboard layer (cards file &part=badge) punches in "
+    ap.add_argument("--badge-card", type=int, default=4, help="which card carries the --badge billboard (1-4)")
+    ap.add_argument("--badge", help="X,Y: that card's billboard layer (cards file &part=badge) punches in "
                                     "0.25s after the card and keeps a slow pulse; X,Y is its centre")
     a = ap.parse_args()
     clips = list(a.clips)
@@ -135,8 +136,8 @@ def main():
             q = '&' if '?' in a.cards else '?'
             run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                  "--default-background-color=00000000", "--virtual-time-budget=6000",
-                 "--window-size=1080,1920", f"--screenshot={badge_png}", f"file://{HERE}/{a.cards}{q}card=4&part=badge"])
-            _, b0, b1 = times[-1]
+                 "--window-size=1080,1920", f"--screenshot={badge_png}", f"file://{HERE}/{a.cards}{q}card={a.badge_card}&part=badge"])
+            _, b0, b1 = times[a.badge_card - 1]
             b0 += 0.25
             inputs += ["-loop", "1", "-t", f"{b1:.3f}", "-i", badge_png]
             # punch in from 135% to 100% in 0.2s, then breathe +-3% every 0.9s

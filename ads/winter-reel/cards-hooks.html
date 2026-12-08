@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<!-- Title cards for the hook versions of the Spring Ready reel.
-     Each hook gets its own first two cards that deliver what the hook promises,
-     then the same two program cards. Same look as cards.html.
+<!-- Title cards for the hook reels: the same four Holiday Special cards in every video
+     (offer, what we fix, who, where). Same look as cards.html.
      Rendered by build-reel.py --cards "cards-hooks.html?v=a" (b, c, d), one card at a time (&card=1..4). -->
 <html>
 <head>
@@ -45,51 +44,31 @@
   <div class="card" id="card"></div>
 
 <script>
-  // [script line, caps line, small script line] for the two payoff cards of each hook
+  // Every video tells the same Holiday Special story; only the hook (hook.html) and the clips change.
+  // Card 1, right after the hook, is the offer: its billboard is drawn on its own layer (&part=badge)
+  // so build-reel can punch it in and pulse it (--badge-card 1).
   var R = '<div class="rule"><b></b></div>';
-  var PAYOFF = {
-    // If your son pitches, know this before spring tryouts
-    a: ['<div class="script s1">Coaches look for</div>' + R +
-        '<div class="caps blue c1">VELOCITY<br>COMMAND<br>CLEAN MECHANICS</div>',
-        '<div class="script s1">The time to build them</div>' + R +
-        '<div class="caps blue c1">IS NOW</div><div class="script s2" style="margin-top:14px">not the week before tryouts</div>'],
-    // Velocity stuck? Here's how to throw harder
-    b: ['<div class="script s1">Velocity starts low</div>' + R +
-        '<div class="caps blue c1">LEGS · HIPS<br>THEN THE ARM</div>',
-        '<div class="script s1">Fix the sequence</div>' + R +
-        '<div class="caps blue c1">AND THE SPEED<br>FOLLOWS</div>'],
-    // Nobody tells parents this about velocity
-    c: ['<div class="script s1">More throwing won\'t fix it</div>' + R +
-        '<div class="caps blue c1">VELOCITY IS BUILT</div><div class="script s2" style="margin-top:14px">not forced</div>',
-        '<div class="script s1">It comes from</div>' + R +
-        '<div class="caps blue c1">MECHANICS<br>STRENGTH<br>A HEALTHY ARM</div>'],
-    // 99% of big leaguers do this before spring
-    d: ['<div class="script s1">They build the arm up</div>' + R +
-        '<div class="caps blue c1">WEEKS BEFORE<br>THE FIRST PITCH</div>',
-        '<div class="script s1">With a real plan</div>' + R +
-        '<div class="caps blue c2">THROWING · STRENGTH<br>ARM CARE</div>'],
-    // Holiday Special reel (hook: Holiday Special, pitching program, Dec 7 - Jan 9)
-    h: ['<div class="script s1">Over the holiday break</div>' + R +
-        '<div class="caps blue c2">VELOCITY · MECHANICS<br>ARM CARE · STRENGTH</div>',
-        '<div class="script s1">1 or 2 days a week</div>' + R +
-        '<div class="caps blue c1">OR UNLIMITED</div><div class="script s2" style="margin-top:14px">ages 9 &amp; up</div>']
-  };
-  var PROGRAM = [
+  var CARDS = [
+    // the offer: who it's from and what it is
+    '<div class="board"><span class="k">PITCH3</span><span class="v">HOLIDAY<br>SPECIAL</span></div>' +
+    '<div class="caps blue c2" style="margin-top:4px">UNLIMITED TRAINING</div>' +
+    '<div class="script s2" style="margin-top:10px">now through Jan 9</div>',
+    // what we fix
+    '<div class="script s1">Over the break we fix</div>' + R +
+    '<div class="caps blue c2">VELOCITY · MECHANICS<br>ARM CARE · STRENGTH</div>',
+    // who
     '<div class="script s1">PITCH3 has coached</div>' + R +
     '<div class="caps blue c1">3 MLB<br>FIRST-ROUND PICKS</div>',
-    '<div class="script blue t1">Spring Ready</div>' +
-    '<div class="caps c2" style="margin-top:8px;font-size:60px;white-space:nowrap">SMALL GROUPS · AGES 9+</div>' +
-    '<div class="board"><span class="k">BOOK YOUR</span><span class="v">FREE<br>EVALUATION</span></div>' +
-    '<div class="script s2" style="font-size:52px;margin-top:6px">Holiday Park, Fort Lauderdale</div>'
+    // where, and who it's for
+    '<div class="script s1">Pitchers 9 &amp; up</div>' + R +
+    '<div class="caps blue c1">HOLIDAY PARK</div><div class="script s2" style="margin-top:14px">Fort Lauderdale</div>'
   ];
   var q = new URLSearchParams(location.search);
-  var v = q.get('v') || 'a', n = +(q.get('card') || 1);
-  if (v === 'h') PROGRAM[1] = PROGRAM[1].replace('Spring Ready', 'Holiday Special')
-                                        .replace('SMALL GROUPS · AGES 9+', 'PITCHING PROGRAM');
-  document.getElementById('card').innerHTML = n <= 2 ? PAYOFF[v][n - 1] : PROGRAM[n - 3];
-  // card 4: the billboard is drawn on its own layer (part=badge); the card keeps its space (part=card)
+  var n = +(q.get('card') || 1);
+  document.getElementById('card').innerHTML = CARDS[n - 1];
+  if (q.get('blank')) document.body.innerHTML = '';   // no-text reels: transparent cards
   document.body.className = 'part-' + (q.get('part') || 'card');
-  if (n === 4) document.getElementById('card').style.top = '940px';
+  if (n === 1) document.getElementById('card').style.top = '960px';
 </script>
 </body>
 </html>
