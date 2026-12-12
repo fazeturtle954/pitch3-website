@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spring Ready Pitching Program — PITCH3, Fort Lauderdale</title>
-<meta name="description" content="Free evaluation at PITCH3, Holiday Park, Fort Lauderdale. Small-group pitching for ages 9 and up, starting Dec 7. Velocity, mechanics, arm care and strength.">
-<meta property="og:title" content="PITCH3 Spring Ready Pitching Program">
-<meta property="og:description" content="Book a free evaluation. Small-group pitching for ages 9 and up at Holiday Park, Fort Lauderdale. Starts Dec 7.">
+<title>Holiday Special Pitching Program — PITCH3, Fort Lauderdale</title>
+<meta name="description" content="PITCH3 Holiday Special: unlimited small-group pitching training for ages 9 and up, now through Jan 9 in Fort Lauderdale. Book a free evaluation.">
+<meta property="og:title" content="PITCH3 Holiday Special Pitching Program">
+<meta property="og:description" content="Unlimited small-group pitching training for ages 9 and up, now through Jan 9. Book a free evaluation.">
 <meta property="og:image" content="ads/winter-story.png?v=5">
 <meta name="theme-color" content="#050e22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,7 +81,7 @@ a { color:inherit; text-decoration:none; }
 .lede { text-align:center; color:var(--mute); max-width:560px; margin:16px auto 0; font-size:16px; }
 
 /* group cards */
-.groups { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:40px; }
+.groups { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:40px; }
 @media (max-width:760px){ .groups { grid-template-columns:1fr; } }
 .group { background:linear-gradient(180deg, var(--card), var(--navy)); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:24px; position:relative; }
 .group .time { font-family:Anton; font-size:46px; line-height:1; transform:skewX(-8deg); }
@@ -199,10 +199,10 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
 <header class="hero">
   <div class="wrap">
     <span class="tag">PITCHERS ONLY</span>
-    <span class="loc">Holiday Park · Fort Lauderdale</span>
-    <h1 class="display">SPRING <span class="sky">READY</span></h1>
-    <h2>Pitching program</h2>
-    <p class="weeks">Free evaluation · Ages 9 and up · Starts Dec 7</p>
+    <span class="loc">Fort Lauderdale</span>
+    <h1 class="display">HOLIDAY <span class="sky">SPECIAL</span></h1>
+    <h2>Unlimited pitching training</h2>
+    <p class="weeks">Now through Jan 9 · Ages 9 and up · Free evaluation</p>
     <!-- Which ad sent them here decides the top visual: ?ad=video shows the reel,
          ?ad=photo shows the flyer, no ?ad= shows the field video. -->
     <div class="hero-video" data-show="default">
@@ -213,17 +213,38 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
       <button type="button" id="reel-sound" class="reel-sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></svg><span>Tap for sound</span></button>
     </div>
     <div class="hero-flyer" data-show="photo" hidden>
-      <img src="ads/winter-story.png?v=6" alt="Spring Ready flyer: 3 MLB first-round picks. Velocity, mechanics, arm care, strength. Pitchers 9 and up at Holiday Park, Fort Lauderdale. Free evaluation. Monday to Friday 9 AM to 12 PM, Saturday 9 AM, every session 1 hour." width="1080" height="1920">
+      <img src="assets/spring-flyer-ftl.png?v=1" alt="Spring Ready flyer: 3 MLB first-round picks. Velocity, mechanics, arm care, strength. Pitchers 9 and up in Fort Lauderdale. Small groups. Monday to Friday 9 AM to 12 PM plus 3 PM and 4 PM, Saturday 9 AM, every session 1 hour." width="1080" height="1920">
     </div>
     <div class="hero-ctas">
       <a class="btn" href="#free" onclick="PITCH3.track('ViewContent', {content_name:'winter-hero'})">Book a free evaluation</a>
-      <a class="btn btn-ghost" href="sms:+19543099946?&amp;body=Hi%20Kyle%20%E2%80%94%20question%20about%20the%20Spring%20Ready%20program." onclick="PITCH3.track('Lead', {content_name:'winter-hero-question'})">Text us a question</a>
+      <a class="btn btn-ghost" href="sms:+19543099946?&amp;body=Hi%20Kyle%20%E2%80%94%20question%20about%20the%20Holiday%20Special." onclick="PITCH3.track('Lead', {content_name:'winter-hero-question'})">Text us a question</a>
     </div>
   </div>
 </header>
 
+<section id="free" class="section">
+  <div class="wrap">
+    <div class="eyebrow"><span class="free-tag">Free</span></div>
+    <h2 class="title display">BOOK A <span class="sky">FREE EVALUATION</span></h2>
+    <p class="lede">Pick his age group, then a time. No payment, no commitment. Spots are limited.</p>
+    <div class="ages" role="tablist" aria-label="Age group">
+      <button type="button" role="tab" data-type="101167236" aria-selected="true">Ages 9–11</button>
+      <button type="button" role="tab" data-type="101167250" aria-selected="false">Ages 12–14</button>
+      <button type="button" role="tab" data-type="101167258" aria-selected="false">Ages 15–18</button>
+    </div>
+    <div class="book" id="free-box">
+      <div class="book-pending">
+        <h3 class="display">BOOKING OPENS SOON</h3>
+        <p>Text us and we'll set up a free evaluation.</p>
+        <a class="btn" href="sms:+19543099946?&amp;body=Hi%20%E2%80%94%20I%27d%20like%20to%20book%20a%20free%20evaluation." onclick="PITCH3.track('Lead', {content_name:'winter-free-fallback'})">Text us</a>
+      </div>
+    </div>
+    <p class="free-help">No times showing for his age yet? <a href="sms:+19543099946?&amp;body=Hi%20%E2%80%94%20I%27d%20like%20to%20book%20a%20free%20evaluation." onclick="PITCH3.track('Lead', {content_name:'winter-free-help'})">Text us at (954) 309-9946</a> and we'll set up his evaluation.</p>
+  </div>
+</section>
+
 <div class="banner" aria-hidden="true">
-  <div class="banner-row"><span>STARTS DEC 7</span><i></i><span>AGES 9 &amp; UP</span><i class="wide"></i><span class="wide">FREE EVALUATION</span></div>
+  <div class="banner-row"><span>THROUGH JAN 9</span><i></i><span>AGES 9 &amp; UP</span><i class="wide"></i><span class="wide">FREE EVALUATION</span></div>
 </div>
 
 <section class="wrap">
@@ -257,34 +278,14 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
   </div>
 </section>
 
-<section id="free" class="section">
-  <div class="wrap">
-    <div class="eyebrow"><span class="free-tag">Free</span></div>
-    <h2 class="title display">BOOK A <span class="sky">FREE EVALUATION</span></h2>
-    <p class="lede">Pick his age group, then a time. No payment, no commitment. Spots are limited.</p>
-    <div class="ages" role="tablist" aria-label="Age group">
-      <button type="button" role="tab" data-type="101167236" aria-selected="true">Ages 9–11</button>
-      <button type="button" role="tab" data-type="101167250" aria-selected="false">Ages 12–14</button>
-      <button type="button" role="tab" data-type="101167258" aria-selected="false">Ages 15–18</button>
-    </div>
-    <div class="book" id="free-box">
-      <div class="book-pending">
-        <h3 class="display">BOOKING OPENS SOON</h3>
-        <p>Text us and we'll set up a free evaluation.</p>
-        <a class="btn" href="sms:+19543099946?&amp;body=Hi%20%E2%80%94%20I%27d%20like%20to%20book%20a%20free%20evaluation." onclick="PITCH3.track('Lead', {content_name:'winter-free-fallback'})">Text us</a>
-      </div>
-    </div>
-    <p class="free-help">No times showing for his age yet? <a href="sms:+19543099946?&amp;body=Hi%20%E2%80%94%20I%27d%20like%20to%20book%20a%20free%20evaluation." onclick="PITCH3.track('Lead', {content_name:'winter-free-help'})">Text us at (954) 309-9946</a> and we'll set up his evaluation.</p>
-  </div>
-</section>
-
 <section class="section">
   <div class="wrap">
     <div class="eyebrow">The schedule</div>
-    <h2 class="title display">HOLIDAY PARK<br><span class="sky">FORT LAUDERDALE</span></h2>
+    <h2 class="title display">FORT <span class="sky">LAUDERDALE</span></h2>
     <p class="lede">Small groups split by age: 9–11, 12–14 and 15–18. Every session is 1 hour.</p>
     <div class="groups">
       <div class="group"><div class="name">Weekdays</div><div class="time">9 AM – 12 PM</div><p class="when">Monday – Friday</p></div>
+      <div class="group"><div class="name">After school</div><div class="time">3 PM &amp; 4 PM</div><p class="when">Monday – Friday</p></div>
       <div class="group"><div class="name">Weekend</div><div class="time">SAT 9 AM</div><p class="when">Every Saturday</p></div>
       <div class="group"><div class="name">Every session</div><div class="time">1 HOUR</div><p class="when">Velocity · mechanics · arm care · strength</p></div>
     </div>
@@ -309,9 +310,10 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
     <h2 class="title display">BEFORE YOU <span class="sky">BOOK</span></h2>
     <div class="faq">
       <details><summary>Is the evaluation really free?</summary><p>Yes. Book a time in his age group and we'll check his velocity, mechanics and arm. No card needed. If it's a fit, we'll talk about the right plan for him.</p></details>
+      <details><summary>What is the Holiday Special?</summary><p>Unlimited small-group pitching training in his age group, now through Jan 9. Kyle goes over the details at the free evaluation.</p></details>
       <details><summary>Who is this for?</summary><p>Pitchers 9 and up who want to get better. Groups are split by age, 9–11, 12–14 and 15–18, and stay small so every player gets coached.</p></details>
       <details><summary>Can he join after the program starts?</summary><p>Yes. Text us and we'll get you set up.</p></details>
-      <details><summary>Where is it?</summary><p>Holiday Park in Fort Lauderdale. Schedule changes go out by text.</p></details>
+      <details><summary>Where is it?</summary><p>Fort Lauderdale. We text you where each session is, plus any schedule changes.</p></details>
       <details><summary>What if he's coming back from an injury?</summary><p>Tell us at the evaluation. We'll check what he's cleared for and adjust his throwing from there.</p></details>
       <details><summary>What should he bring?</summary><p>Glove, cleats or turf shoes, water, and his usual gear.</p></details>
     </div>
@@ -321,9 +323,9 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
 <section class="final">
   <div class="wrap">
     <h2 class="display">SHOW UP TO SPRING<br><span class="sky">THROWING HARDER</span></h2>
-    <p>Starts December 7. The evaluation is free.</p>
+    <p>Unlimited training now through Jan 9. The evaluation is free.</p>
     <a class="btn" href="#free">Book a free evaluation</a><br>
-    <a class="text" href="sms:+19543099946?&amp;body=Hi%20Kyle%20%E2%80%94%20question%20about%20the%20Spring%20Ready%20program.">or text us at (954) 309-9946</a>
+    <a class="text" href="sms:+19543099946?&amp;body=Hi%20Kyle%20%E2%80%94%20question%20about%20the%20Holiday%20Special.">or text us at (954) 309-9946</a>
   </div>
 </section>
 
