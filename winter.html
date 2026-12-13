@@ -56,7 +56,18 @@ a { color:inherit; text-decoration:none; }
 /* picture-ad funnel: the flyer already says all this, so it is the headline */
 .ad-photo .hero .tag, .ad-photo .hero .loc, .ad-photo .hero h1, .ad-photo .hero h2, .ad-photo .hero .weeks { display:none; }
 .ad-photo .hero-flyer { margin-top:0; }
-.hero-ctas { margin-top:24px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.hero-ctas { margin-top:24px; display:flex; flex-direction:column; gap:48px; align-items:center; }
+#claim { padding-top:48px; }   /* "Text us" sits evenly between the claim button and this section */
+.btn-claim { font-family:Anton, Inter, sans-serif; font-weight:400; font-size:24px; letter-spacing:.02em; text-transform:uppercase; padding:20px 36px; border-radius:14px; box-shadow:0 0 0 0 rgba(78,168,255,.7), 0 12px 32px rgba(78,168,255,.35); animation:claim-pulse 1.8s ease-out infinite; }
+.btn-claim span { display:inline-block; margin-left:6px; transition:transform .2s; }
+.btn-claim:hover span { transform:translateX(4px); }
+@keyframes claim-pulse {
+  0% { transform:scale(1); box-shadow:0 0 0 0 rgba(78,168,255,.7), 0 12px 32px rgba(78,168,255,.35); }
+  50% { transform:scale(1.04); box-shadow:0 0 0 14px rgba(78,168,255,0), 0 12px 32px rgba(78,168,255,.35); }
+  100% { transform:scale(1); box-shadow:0 0 0 0 rgba(78,168,255,0), 0 12px 32px rgba(78,168,255,.35); }
+}
+@media (prefers-reduced-motion: reduce) { .btn-claim { animation:none; } }
+@media (max-width:520px) { .btn-claim { width:100%; font-size:22px; padding:18px 20px; } }
 
 /* banner strip */
 .banner { margin:56px -32px 0; background:var(--sky); border-top:4px solid #fff; border-bottom:4px solid #fff; transform:rotate(-2.5deg);
@@ -222,7 +233,7 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
       <img src="assets/spring-flyer-ftl.png?v=1" alt="Spring Ready flyer: 3 MLB first-round picks. Velocity, mechanics, arm care, strength. Pitchers 9 and up in Fort Lauderdale. Small groups. Monday to Friday 9 AM to 12 PM plus 3 PM and 4 PM, Saturday 9 AM, every session 1 hour." width="1080" height="1920">
     </div>
     <div class="hero-ctas">
-      <a class="btn" href="#claim" onclick="PITCH3.track('ViewContent', {content_name:'winter-hero'})">Claim the Holiday Special</a>
+      <a class="btn btn-claim" href="#claim" onclick="PITCH3.track('ViewContent', {content_name:'winter-hero'})">Claim the Holiday Special <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="sms:+19543099946?&amp;body=Hi%20Kyle%20%E2%80%94%20question%20about%20the%20Holiday%20Special." onclick="PITCH3.track('Lead', {content_name:'winter-hero-question'})">Text us a question</a>
     </div>
   </div>
