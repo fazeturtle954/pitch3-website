@@ -205,8 +205,9 @@ footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:
     <p class="weeks">Now through Jan 9 · Ages 9 and up · Free evaluation</p>
     <!-- Which ad sent them here decides the top visual: ?ad=video shows the reel,
          ?ad=photo shows the flyer, no ?ad= shows the field video. -->
-    <div class="hero-video" data-show="default">
-      <video src="assets/live-abs-vid.mp4" poster="assets/field-session.jpg" autoplay muted loop playsinline controls></video>
+    <div class="hero-reel" data-show="default">
+      <video src="assets/best-ad.mp4?v=1" poster="assets/best-ad-poster.jpg" muted loop playsinline preload="metadata"></video>
+      <button type="button" class="reel-sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></svg><span>Tap for sound</span></button>
     </div>
     <div class="hero-reel" data-show="video" hidden>
       <video id="reel" src="assets/winter-reel.mp4?v=18" poster="assets/winter-reel-poster.jpg" muted loop playsinline preload="metadata"></video>
@@ -358,15 +359,16 @@ PITCH3.track = function (ev, p) {
   return _track(ev, p);
 };
 
-if (AD === 'video') {
-  var reel = document.getElementById('reel'), snd = document.getElementById('reel-sound');
+// Shown reel autoplays muted (browsers block sound); the button restarts it with sound.
+document.querySelectorAll('.hero-reel:not([hidden])').forEach(function (box) {
+  var reel = box.querySelector('video'), snd = box.querySelector('.reel-sound');
   reel.play().catch(function () {});
   snd.addEventListener('click', function () {
     reel.muted = false; reel.currentTime = 0; reel.play();
     reel.controls = true; snd.hidden = true;
-    PITCH3.track('ViewContent', {content_name:'winter-reel-sound'});
+    PITCH3.track('ViewContent', {content_name: AD === 'video' ? 'winter-reel-sound' : 'winter-best-ad-sound'});
   });
-}
+});
 
 function embed(boxId, url, title) {
   var b = document.getElementById(boxId);
