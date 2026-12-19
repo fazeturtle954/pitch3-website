@@ -3,238 +3,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PITCH3 — Spring Ready Pitching Program, Fort Lauderdale</title>
-<meta name="description" content="Small-group pitching training in Fort Lauderdale. 3 MLB First-Round Picks developed. 5+ MPH velocity guarantee. Built on 20+ years of pro-level coaching.">
-<link rel="stylesheet" href="styles.css?v=winter2">
+<title>PITCH3 — We Build Pitchers Into College Prospects · Fort Lauderdale</title>
+<meta name="description" content="PITCH3 builds pitchers into college prospects: velocity, mechanics, arm care and strength. 3 MLB first-round picks developed. Ages 9–18 in Fort Lauderdale. Book a free evaluation.">
+<meta property="og:title" content="PITCH3 — From pitcher to prospect">
+<meta property="og:description" content="We build pitchers into college prospects. Book a free evaluation in Fort Lauderdale.">
+<meta property="og:image" content="https://pitch3performance.com/assets/home/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/home/hero.jpg">
 <script src="assets/pixel.js"></script>
+<style>
+:root { --deep:#050c1c; --sky:#4ea8ff; --ice:#cfe3ff; --mute:#94a8cc; --glass:rgba(255,255,255,.06); --edge:rgba(255,255,255,.14); }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; overflow-x:clip; background:var(--deep); color:#fff; font:400 17px/1.6 Inter,-apple-system,BlinkMacSystemFont,sans-serif; -webkit-font-smoothing:antialiased; }
+/* fixed, heavily blurred field photo so the glass panels below the hero have something to frost */
+body::before { content:""; position:fixed; inset:-80px; z-index:-1; background:url(assets/home/hero.jpg) center/cover; filter:blur(60px) brightness(.35) saturate(1.3); opacity:.55; }
+a { color:inherit; }
+img, video { display:block; max-width:100%; }
+.wrap { width:min(1160px, 100% - 48px); margin:0 auto; }
+.display { font-family:Anton,Impact,sans-serif; font-weight:400; letter-spacing:.01em; text-transform:uppercase; line-height:.95; }
+.sky { color:var(--sky); }
+.eyebrow { font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--sky); }
+
+.glass { background:var(--glass); border:1px solid var(--edge); border-radius:20px; -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4); box-shadow:inset 0 1px 0 rgba(255,255,255,.08); }
+
+.btn { display:inline-flex; align-items:center; gap:10px; padding:17px 28px; border-radius:999px; border:0; background:#fff; color:var(--deep); font:600 16px/1 Inter,sans-serif; text-decoration:none; cursor:pointer; transition:transform .2s, box-shadow .2s; box-shadow:0 10px 40px rgba(78,168,255,.35); }
+.btn:hover { transform:translateY(-2px); box-shadow:0 14px 48px rgba(78,168,255,.5); }
+.btn span { transition:transform .2s; }
+.btn:hover span { transform:translateX(4px); }
+.btn-glass { background:rgba(255,255,255,.08); color:#fff; border:1px solid var(--edge); box-shadow:none; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.btn-glass:hover { background:rgba(255,255,255,.14); box-shadow:none; }
+:focus-visible { outline:2px solid var(--sky); outline-offset:3px; }
+
+/* top bar + nav float over the hero */
+.top { position:absolute; z-index:3; top:0; left:0; right:0; }
+.bar { display:block; padding:10px 16px; text-align:center; font-size:14px; text-decoration:none; background:rgba(78,168,255,.16); border-bottom:1px solid rgba(78,168,255,.3); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+.bar b { font-weight:600; }
+.bar span { color:var(--sky); font-weight:600; }
+.nav-inner { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 0; }
+.nav img { height:30px; width:auto; }
+.nav ul { display:flex; align-items:center; gap:28px; margin:0; padding:0; list-style:none; font-size:15px; font-weight:500; }
+.nav ul a { text-decoration:none; color:rgba(255,255,255,.85); }
+.nav ul a:hover { color:#fff; }
+.nav ul a.btn { padding:11px 18px; font-size:14px; color:var(--deep); box-shadow:none; }
+
+/* hero */
+.hero { position:relative; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden; padding:140px 0 56px; }
+.hero-bg { position:absolute; inset:0; z-index:-1; }
+.hero-bg video { width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s; }
+.hero-bg video.on { opacity:1; }
+.hero-bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,12,28,.7) 0%, rgba(5,12,28,.35) 22%, rgba(5,12,28,.78) 48%, rgba(5,12,28,.92) 70%, var(--deep) 100%); }
+.hero-grid { display:grid; gap:48px; align-items:center; }
+.hero h1 { text-shadow:0 4px 30px rgba(0,0,0,.4); margin:18px 0 0; font-size:clamp(64px, 15vw, 132px); }
+.hero h1 .w { display:inline-block; opacity:0; transform:translateY(40px); filter:blur(8px); animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(.25s + var(--i) * .12s); }
+.hero .fade { opacity:0; animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(.9s + var(--i) * .12s); transform:translateY(20px); }
+@keyframes rise { to { opacity:1; transform:none; filter:none; } }
+.lede { margin:22px 0 0; max-width:520px; font-size:clamp(17px, 2.2vw, 20px); color:var(--ice); }
+.ctas { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+.proof { display:flex; flex-wrap:wrap; gap:10px; margin-top:36px; padding:0; list-style:none; }
+.proof li { padding:10px 16px; border-radius:999px; font-size:14px; color:var(--ice); }
+.proof b { color:#fff; font-weight:600; }
+.hero-frame { display:none; }
+
+section { padding:110px 0; }
+.title { margin:14px 0 0; font-size:clamp(44px, 7vw, 76px); }
+.sub { margin:18px 0 0; max-width:620px; color:var(--mute); font-size:18px; }
+
+/* the path */
+.steps { display:grid; gap:16px; margin-top:48px; counter-reset:s; }
+.step { position:relative; padding:32px 28px; overflow:hidden; }
+.step .n { font-family:Anton,sans-serif; font-size:64px; line-height:1; color:transparent; -webkit-text-stroke:1px rgba(78,168,255,.7); }
+.step h3 { margin:18px 0 8px; font-size:22px; font-weight:600; }
+.step p { margin:0; color:var(--mute); }
+.step.fit { border-color:rgba(78,168,255,.45); background:linear-gradient(160deg, rgba(78,168,255,.14), rgba(255,255,255,.04)); }
+.after-steps { margin-top:32px; }
+
+/* what we build */
+.pillars { display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; margin-top:44px; }
+.pillar { padding:26px 22px; }
+.pillar b { display:block; font-family:Anton,sans-serif; font-weight:400; font-size:28px; letter-spacing:.02em; text-transform:uppercase; }
+.pillar span { display:block; margin-top:6px; color:var(--mute); font-size:15px; }
+
+/* reels */
+.reels-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; }
+.reels { display:grid; grid-auto-flow:column; grid-auto-columns:min(62vw, 240px); gap:14px; margin-top:40px; padding:4px 24px 20px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+.reels::-webkit-scrollbar { display:none; }
+.reel { position:relative; aspect-ratio:9/16; padding:0; overflow:hidden; scroll-snap-align:center; cursor:pointer; transition:transform .3s, border-color .3s; }
+.reel:hover { transform:translateY(-4px); border-color:rgba(78,168,255,.6); }
+.reel video { width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+.reel .play { position:absolute; left:12px; bottom:12px; display:flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; font-size:13px; font-weight:600; background:rgba(5,12,28,.55); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+dialog { width:min(420px, 100vw - 32px); padding:16px; color:#fff; background:rgba(10,20,44,.75); }
+dialog::backdrop { background:rgba(3,8,20,.75); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+dialog video { width:100%; max-height:70svh; border-radius:14px; background:#000; }
+dialog .row { display:flex; gap:10px; margin-top:14px; }
+dialog .btn { flex:1; justify-content:center; padding:15px; }
+dialog .x { flex:none; width:50px; padding:0; justify-content:center; font-size:20px; }
+
+/* proof */
+.picks { display:grid; gap:14px; margin-top:44px; }
+.pick { padding:28px; display:grid; grid-template-columns:auto 1fr; gap:4px 22px; align-items:center; }
+.pick .num { grid-row:span 3; font-family:Anton,sans-serif; font-size:72px; line-height:.9; color:var(--sky); }
+.pick small { color:var(--mute); font-size:13px; letter-spacing:.1em; text-transform:uppercase; }
+.pick b { font-size:21px; font-weight:600; }
+.pick span { color:var(--mute); font-size:15px; }
+.quote { margin-top:14px; padding:32px 28px; }
+.quote p { margin:0; font-size:clamp(19px, 2.4vw, 24px); line-height:1.5; }
+.quote cite { display:block; margin-top:16px; color:var(--mute); font-style:normal; font-size:15px; }
+
+/* booking */
+.ages { display:flex; flex-wrap:wrap; gap:8px; margin-top:32px; }
+.ages button { padding:12px 20px; border-radius:999px; border:1px solid var(--edge); background:rgba(255,255,255,.05); color:#fff; font:500 15px Inter,sans-serif; cursor:pointer; }
+.ages button[aria-selected="true"] { background:#fff; color:var(--deep); border-color:#fff; }
+.book { margin-top:20px; padding:8px; overflow:hidden; }
+.book iframe { display:block; width:100%; min-height:760px; border:0; border-radius:14px; background:#fff; }
+.help { margin-top:14px; color:var(--mute); font-size:15px; }
+.help a { color:var(--sky); }
+.special { margin-top:28px; padding:26px 28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; }
+.special b { display:block; font-size:19px; font-weight:600; }
+.special span { color:var(--mute); font-size:15px; }
+
+footer { padding:48px 0 60px; border-top:1px solid rgba(255,255,255,.08); color:var(--mute); font-size:14px; }
+footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
+footer a { color:var(--ice); text-decoration:none; }
+
+/* scroll reveal */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--i, 0) * .08s); }
+.reveal.in { opacity:1; transform:none; }
+
+@media (min-width:760px) {
+  .steps { grid-template-columns:repeat(3, 1fr); }
+  .pillars { grid-template-columns:repeat(4, 1fr); }
+  .picks { grid-template-columns:repeat(3, 1fr); }
+  .pick { grid-template-columns:1fr; }
+  .pick .num { grid-row:auto; margin-bottom:10px; }
+  .reels { padding-left:max(24px, (100vw - 1160px) / 2); padding-right:max(24px, (100vw - 1160px) / 2); }
+}
+@media (min-width:960px) {
+  .hero { align-items:center; padding-top:120px; }
+  .hero-bg video { filter:blur(22px) saturate(1.2); transform:scale(1.15); }
+  .hero-bg::after { background:linear-gradient(90deg, rgba(5,12,28,.92) 0%, rgba(5,12,28,.6) 55%, rgba(5,12,28,.35) 100%), linear-gradient(180deg, transparent 75%, var(--deep)); }
+  .hero-grid { grid-template-columns:1.25fr .75fr; }
+  .hero-frame { display:block; padding:10px; border-radius:30px; opacity:0; animation:rise 1.2s .5s cubic-bezier(.2,.7,.2,1) forwards; transform:translateY(30px); }
+  .hero-frame video { width:100%; aspect-ratio:9/16; max-height:72svh; object-fit:cover; border-radius:22px; }
+}
+@media (max-width:759px) {
+  .nav ul li:not(:last-child) { display:none; }
+  section { padding:84px 0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero h1 .w, .hero .fade, .hero-frame, .reveal { animation:none; opacity:1; transform:none; filter:none; transition:none; }
+  html { scroll-behavior:auto; }
+}
+</style>
 </head>
 <body>
-<a class="winter-bar" href="winter.html#free" onclick="PITCH3.track('ViewContent', {content_name:'winter-bar-home'})"><b>Holiday Special</b> now through Jan 9 · Fort Lauderdale · <span>Free evaluation</span></a>
+
+<div class="top">
+<a class="bar" href="winter.html" onclick="PITCH3.track('ViewContent', {content_name:'home-bar-holiday'})"><b>Holiday Special</b> · unlimited training through Jan 9 · <span>See details →</span></a>
 
 <nav class="nav">
-  <div class="nav-inner">
-    <a href="index.html" class="brand" aria-label="PITCH3 home"><img class="brand-logo" src="brand/logo/pitch3-logo-black-tight.png" alt="PITCH3"></a>
-    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
-    <ul class="nav-links">
-      <li><a href="winter.html" class="nav-winter">Spring Ready</a></li>
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="join.html">Join Program</a></li>
+  <div class="wrap nav-inner">
+    <a href="index.html" aria-label="PITCH3 home"><img src="brand/logo/pitch3-logo-white-tight.png" alt="PITCH3"></a>
+    <ul>
+      <li><a href="winter.html">Holiday Special</a></li>
       <li><a href="in-person.html">In-Person</a></li>
-      <li><a class="btn" href="winter.html#free" onclick="PITCH3.track('ViewContent', {content_name: 'home-nav-free-session'})">Free Evaluation</a></li>
+      <li><a href="virtual.html">Virtual</a></li>
+      <li><a class="btn" href="#book" onclick="PITCH3.track('ViewContent', {content_name:'home-nav-book'})">Free evaluation</a></li>
     </ul>
   </div>
 </nav>
-
-<section class="winter-feature">
-  <div class="wrap winter-feature-grid">
-    <div>
-      <span class="chip">NOW ENROLLING · STARTS DEC 7</span>
-      <h2>Spring <span>Ready</span></h2>
-      <p>Small-group pitching in Fort Lauderdale. Groups split by age, so every pitcher gets coached.</p>
-      <ul class="winter-facts">
-        <li>Ages 9 and up: 9–11, 12–14 and 15–18</li>
-        <li>Monday – Friday 9 AM – 12 PM, Saturday 9 AM, every session 1 hour</li>
-        <li>Velocity, mechanics, arm care and strength</li>
-      </ul>
-      <div class="hero-ctas">
-        <a class="btn" href="winter.html#free" onclick="PITCH3.track('ViewContent', {content_name:'winter-home-feature'})">Book a free evaluation</a>
-        <a class="btn btn-ghost" href="winter.html">See the full program</a>
-      </div>
-    </div>
-    <a class="winter-flyer" href="winter.html" aria-label="Spring Ready program details">
-      <img src="assets/spring-flyer-ftl.png?v=1" alt="Spring Ready flyer: 3 MLB first-round picks. Pitchers 9 and up in Fort Lauderdale. Small groups. Monday to Friday 9 AM to 12 PM plus 3 PM and 4 PM, Saturday 9 AM." width="1080" height="1920" loading="lazy">
-    </a>
-  </div>
-</section>
+</div>
 
 <header class="hero">
+  <div class="hero-bg"><video id="bg" src="assets/home/hero.mp4" poster="assets/home/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
   <div class="wrap hero-grid">
     <div>
-      <span class="chip">ELITE PITCHING · FORT LAUDERDALE</span>
-      <h1 class="h1">The pitcher<br>coaches can't<br><span class="accent">ignore.</span></h1>
-      <p class="lede">Talent without the right development system hits a wall. Add 5+ MPH in 12 weeks — guaranteed, or train free until you do.</p>
-      <div class="hero-ctas">
-        <a class="btn" href="sms:+19543099946?&amp;body=Hi%20PITCH3%20%E2%80%94%20I%20want%20to%20book%20a%20free%20call." onclick="PITCH3.track('Lead', {content_name: 'home-hero-book-call'})">Book a Free 15-min Call →</a>
-        <a class="btn btn-ghost" href="in-person.html">See Programs</a>
+      <div class="eyebrow fade" style="--i:-4">PITCH3 · Fort Lauderdale · Ages 9–18</div>
+      <h1 class="display"><span class="w" style="--i:0">From</span> <span class="w" style="--i:1">pitcher</span><br><span class="w" style="--i:2">to</span> <span class="w sky" style="--i:3">prospect.</span></h1>
+      <p class="lede fade" style="--i:0">We build pitchers into college prospects: more velocity, cleaner mechanics, a healthy arm and real strength. The same development behind 3 MLB first-round picks.</p>
+      <div class="ctas fade" style="--i:1">
+        <a class="btn" href="#book" onclick="PITCH3.track('ViewContent', {content_name:'home-hero-book'})">Book his free evaluation <span aria-hidden="true">→</span></a>
+        <a class="btn btn-glass" href="#reels">Watch our pitchers</a>
       </div>
+      <ul class="proof fade" style="--i:2">
+        <li class="glass"><b>3</b> MLB first-round picks</li>
+        <li class="glass"><b>20+</b> years at the pro level</li>
+        <li class="glass">Free evaluation, <b>no commitment</b></li>
+      </ul>
     </div>
-    <a class="media-link" href="https://www.instagram.com/pitch3performance/" target="_blank" rel="noopener" data-ig-slot="hero-pitcher">
-      <img class="media wide fit" src="assets/hero-pitcher.jpg" alt="PITCH3 pitcher in delivery — Fort Lauderdale">
-    </a>
+    <div class="hero-frame glass"><video id="frame" src="assets/home/hero.mp4" poster="assets/home/hero.jpg" muted loop playsinline preload="none" aria-label="PITCH3 pitchers on the mound"></video></div>
   </div>
 </header>
 
-<section class="wrap">
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-num">3</div>
-      <div class="stat-label">MLB First-Round Picks Developed</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">20+</div>
-      <div class="stat-label">Years Coaching at the Pro Level</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">+5</div>
-      <div class="stat-label">MPH Velocity Guarantee</div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
+<section id="path">
   <div class="wrap">
-    <div class="section-eyebrow">Track Record</div>
-    <h2 class="section-title">MLB First-Round Picks<br>Developed by PITCH3.</h2>
-    <p class="section-lede">Three pitchers who started here and went on to be selected in the first round of the MLB Draft.</p>
-    <div class="mlb-strip">
-      <div class="mlb-card">
-        <div class="mlb-pick">14</div>
-        <div class="mlb-pick-label">Overall Pick · 2012</div>
-        <div class="mlb-name">Nick Travieso</div>
-        <div class="mlb-meta">Cincinnati Reds<br>Archbishop McCarthy HS</div>
+    <div class="eyebrow reveal">The path</div>
+    <h2 class="title display reveal">Three steps.<br><span class="sky">No guesswork.</span></h2>
+    <div class="steps">
+      <div class="step glass reveal" style="--i:0">
+        <div class="n">01</div>
+        <h3>Free evaluation</h3>
+        <p>Pick a time below. He throws, we watch. No cost and no commitment.</p>
       </div>
-      <div class="mlb-card">
-        <div class="mlb-pick">16</div>
-        <div class="mlb-pick-label">Overall Pick · 2005</div>
-        <div class="mlb-name">Chris Volstad</div>
-        <div class="mlb-meta">Florida Marlins<br>MLB: Marlins, Cubs, Rockies</div>
+      <div class="step glass reveal" style="--i:1">
+        <div class="n">02</div>
+        <h3>An honest read</h3>
+        <p>You find out where he stands today and exactly what's holding him back from the next level.</p>
       </div>
-      <div class="mlb-card">
-        <div class="mlb-pick">18</div>
-        <div class="mlb-pick-label">Overall Pick · 2005</div>
-        <div class="mlb-name">Cesar Carrillo</div>
-        <div class="mlb-meta">San Diego Padres<br>Univ. of Miami · Hall of Fame</div>
+      <div class="step glass fit reveal" style="--i:2">
+        <div class="n">03</div>
+        <h3>If he's a fit, we start building</h3>
+        <p>A plan built around him, coached by the people who developed 3 MLB first-round picks.</p>
       </div>
     </div>
-
-    <div class="coach" style="margin-top: 70px;">
-      <a class="media-link" href="https://www.instagram.com/pitch3performance/" target="_blank" rel="noopener" data-ig-slot="with-mlb-player-home">
-        <video class="media tall" src="assets/with-mlb-player.mp4" autoplay muted loop playsinline></video>
-      </a>
-      <div>
-        <div class="section-eyebrow">Still on the mound</div>
-        <h3 class="section-title" style="font-size: clamp(26px, 3.2vw, 38px);">And Major Leaguers still train here today.</h3>
-        <p class="lede">Alex Sanabia (MLB · Florida &amp; Miami Marlins) has trained at PITCH3 since 2019 — and trusted us to develop his own son. The work didn't stop with the draft picks.</p>
-      </div>
-    </div>
+    <div class="after-steps reveal"><a class="btn" href="#book">Start with step one <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
-<section class="section">
+<section>
   <div class="wrap">
-    <div class="section-eyebrow">Choose your path</div>
-    <h2 class="section-title">In-Person or Virtual.<br>Same standard. Same system.</h2>
-    <p class="section-lede">Whether you train on the field in Fort Lauderdale or work the program from anywhere in the country — every pitcher gets the same structured development built over 20+ years at the pro level.</p>
-    <div class="two-path">
-      <a href="in-person.html" class="path-card blue">
-        <div class="label">In-Person · Fort Lauderdale</div>
-        <h3>Train on the field</h3>
-        <p>Unlimited lessons, flexible schedule. Fall enrollment open.</p>
-        <div class="arrow">EXPLORE IN-PERSON →</div>
-      </a>
-      <a href="virtual.html" class="path-card">
-        <div class="label">Virtual · Anywhere</div>
-        <h3>Train from anywhere</h3>
-        <p>Video assessment, programming, weekly check-ins. Same system, anywhere.</p>
-        <div class="arrow">EXPLORE VIRTUAL →</div>
-      </a>
+    <div class="eyebrow reveal">What we build</div>
+    <h2 class="title display reveal">What gets a pitcher<br><span class="sky">noticed.</span></h2>
+    <div class="pillars">
+      <div class="pillar glass reveal" style="--i:0"><b>Velocity</b><span>The number that earns a second look.</span></div>
+      <div class="pillar glass reveal" style="--i:1"><b>Mechanics</b><span>A delivery that repeats, pitch after pitch.</span></div>
+      <div class="pillar glass reveal" style="--i:2"><b>Arm care</b><span>A healthy arm, every season.</span></div>
+      <div class="pillar glass reveal" style="--i:3"><b>Strength</b><span>The base velocity is built on.</span></div>
     </div>
   </div>
 </section>
 
-<section id="start" class="join-pricing">
-  <div class="wrap">
-    <div class="section-eyebrow" style="text-align:center;">Get Started</div>
-    <h2 class="section-title" style="text-align:center;">Tell us what<br>you're working on.</h2>
-    <p class="section-lede" style="text-align:center; margin-left:auto; margin-right:auto;">Fill this out and it goes straight to a PITCH3 coach as a text. We read every one and call back personally to figure out the right plan for your son.</p>
-    <p class="guarantee-line" style="text-align:center; margin-top: 26px; margin-bottom: 0;">+5 MPH in 12 weeks — or his next month is free.</p>
-
-    <form id="lead-form" class="lead-form" onsubmit="return sendLeadText(event)">
-      <label for="f-name">Player's name</label>
-      <input type="text" id="f-name" name="player" autocomplete="name" required>
-
-      <label for="f-age">Player's age</label>
-      <input type="number" id="f-age" name="age" min="6" max="40" inputmode="numeric" required>
-
-      <div id="f-parent-wrap" hidden>
-        <label for="f-parent">Parent's name</label>
-        <input type="text" id="f-parent" name="parent">
-      </div>
-
-      <label>What does he want to improve?</label>
-      <div class="improve-grid">
-        <label><input type="checkbox" value="Velocity"> Velocity</label>
-        <label><input type="checkbox" value="Playing time"> Playing time</label>
-        <label><input type="checkbox" value="Pitch design"> Pitch design</label>
-        <label><input type="checkbox" value="Command"> Command</label>
-        <label><input type="checkbox" value="Arm health"> Arm health</label>
-        <label><input type="checkbox" value="Overall development"> Overall development</label>
-      </div>
-
-      <label for="f-notes">Anything else we should know? <span style="font-weight:600; letter-spacing:0; text-transform:none;">(optional)</span></label>
-      <textarea id="f-notes" name="notes" rows="3"></textarea>
-
-      <button class="btn" type="submit">Text PITCH3 →</button>
-      <p class="form-sub">Opens your Messages app — you hit send. Or text us directly: <a href="sms:+19543099946?&amp;body=Hi%20PITCH3%20%E2%80%94%20interested%20in%20in-person%20training.">(954) 309-9946</a>.</p>
-    </form>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="quote">
-      <blockquote>"As a former Major League pitcher, I've been around a lot of different training systems. PITCH3 stands out. It's a complete system that translates directly to performance on the mound."</blockquote>
-      <div class="who">Elih Villanueva · MLB Pitcher · Florida Marlins</div>
-    </div>
-  </div>
-</section>
-
-<section class="final-cta">
-  <div class="wrap">
-    <h2>Build the pitcher coaches can't ignore.</h2>
-    <p>Free 15-minute call. We learn about your pitcher, you ask every question — no pressure, no commitment.</p>
-    <a class="btn" href="sms:+19543099946?&amp;body=Hi%20PITCH3%20%E2%80%94%20I%20want%20to%20book%20a%20free%20call." onclick="PITCH3.track('Lead', {content_name: 'home-cta-book-call'})">Book a Free Call →</a>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <div>© <span id="yr">2026</span> PITCH3 Performance · operated by KB3 Baseball LLC · Fort Lauderdale, FL</div>
+<section id="reels">
+  <div class="wrap reels-head">
     <div>
-      <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="text.html">Text sign-up</a> · <a href="mailto:kyle@pitch3performance.com">kyle@pitch3performance.com</a> · <a href="https://www.instagram.com/pitch3performance/" target="_blank" rel="noopener">@pitch3performance</a> ·
-      <a href="sms:+19543099946?&amp;body=Hi%20PITCH3">(954) 309-9946</a>
+      <div class="eyebrow reveal">@pitch3performance</div>
+      <h2 class="title display reveal">See the <span class="sky">work.</span></h2>
     </div>
+    <a class="btn btn-glass reveal" href="https://www.instagram.com/pitch3performance/" target="_blank" rel="noopener" onclick="PITCH3.track('ViewContent', {content_name:'home-ig-follow'})">Follow on Instagram</a>
+  </div>
+  <div class="reels">
+    <button class="reel glass" data-name="kyle"><video src="assets/home/reel-kyle.mp4" poster="assets/home/reel-kyle.jpg" muted loop playsinline preload="none"></video><span class="play">▶ Watch</span></button>
+    <button class="reel glass" data-name="day"><video src="assets/home/reel-day.mp4" poster="assets/home/reel-day.jpg" muted loop playsinline preload="none"></video><span class="play">▶ Watch</span></button>
+    <button class="reel glass" data-name="table"><video src="assets/home/reel-table.mp4" poster="assets/home/reel-table.jpg" muted loop playsinline preload="none"></video><span class="play">▶ Watch</span></button>
+    <button class="reel glass" data-name="skip"><video src="assets/home/reel-skip.mp4" poster="assets/home/reel-skip.jpg" muted loop playsinline preload="none"></video><span class="play">▶ Watch</span></button>
+    <button class="reel glass" data-name="drills"><video src="assets/home/reel-drills.mp4" poster="assets/home/reel-drills.jpg" muted loop playsinline preload="none"></video><span class="play">▶ Watch</span></button>
+    <button class="reel glass" data-name="son"><video src="assets/home/reel-son.mp4" poster="assets/home/reel-son.jpg" muted loop playsinline preload="none"></video><span class="play">▶ Watch</span></button>
+  </div>
+</section>
+
+<dialog id="dlg" class="glass" aria-label="PITCH3 reel">
+  <video controls playsinline></video>
+  <div class="row">
+    <a class="btn" href="#book" onclick="document.getElementById('dlg').close(); PITCH3.track('ViewContent', {content_name:'home-reel-book'})">Book his free evaluation</a>
+    <button class="btn btn-glass x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button>
+  </div>
+</dialog>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">Track record</div>
+    <h2 class="title display reveal">Developed by <span class="sky">PITCH3.</span></h2>
+    <p class="sub reveal">Three pitchers who developed here went on to be taken in the first round of the MLB Draft.</p>
+    <div class="picks">
+      <div class="pick glass reveal" style="--i:0"><div class="num">14</div><small>Overall pick · 2012</small><b>Nick Travieso</b><span>Cincinnati Reds</span></div>
+      <div class="pick glass reveal" style="--i:1"><div class="num">16</div><small>Overall pick · 2005</small><b>Chris Volstad</b><span>Florida Marlins</span></div>
+      <div class="pick glass reveal" style="--i:2"><div class="num">18</div><small>Overall pick · 2005</small><b>Cesar Carrillo</b><span>San Diego Padres</span></div>
+    </div>
+    <blockquote class="quote glass reveal">
+      <p>"As a former Major League pitcher, I've been around a lot of different training systems. PITCH3 stands out. It's a complete system that translates directly to performance on the mound."</p>
+      <cite>Elih Villanueva · MLB pitcher · Florida Marlins</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="eyebrow reveal">Step one</div>
+    <h2 class="title display reveal">Book his <span class="sky">free evaluation.</span></h2>
+    <p class="sub reveal">Pick his age group, then a time. No payment, no commitment.</p>
+    <div class="ages" role="tablist" aria-label="Age group">
+      <button type="button" role="tab" data-type="101167236" aria-selected="true">Ages 9–11</button>
+      <button type="button" role="tab" data-type="101167250" aria-selected="false">Ages 12–14</button>
+      <button type="button" role="tab" data-type="101167258" aria-selected="false">Ages 15–18</button>
+    </div>
+    <div class="book glass" id="free-box"></div>
+    <p class="help">No times that work? <a href="sms:+19543099946?&amp;body=Hi%20%E2%80%94%20I%27d%20like%20to%20book%20a%20free%20evaluation." onclick="PITCH3.track('Lead', {content_name:'home-free-text'})">Text us at (954) 309-9946</a> and we'll set it up.</p>
+    <div class="special glass reveal">
+      <div><b>Ready to start now?</b><span>The Holiday Special: unlimited training through Jan 9.</span></div>
+      <a class="btn" href="winter.html#claim" onclick="PITCH3.track('ViewContent', {content_name:'home-holiday-claim'})">Claim his spot <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr">2026</span> PITCH3 Performance · KB3 Baseball LLC · Fort Lauderdale, FL</div>
+    <div><a href="sms:+19543099946?&amp;body=Hi%20PITCH3">(954) 309-9946</a> · <a href="mailto:kyle@pitch3performance.com">kyle@pitch3performance.com</a> · <a href="https://www.instagram.com/pitch3performance/" target="_blank" rel="noopener">@pitch3performance</a> · <a href="join.html">Join</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="text.html">Text sign-up</a></div>
   </div>
 </footer>
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-document.getElementById('f-age').addEventListener('input', function () {
-  var underage = this.value !== '' && Number(this.value) < 18;
-  document.getElementById('f-parent-wrap').hidden = !underage;
-  document.getElementById('f-parent').required = underage;
+// hero: fade the loop in once it can play; the framed copy only runs on desktop
+var bg = document.getElementById('bg');
+bg.addEventListener('playing', function () { bg.classList.add('on'); }, {once:true});
+bg.play().catch(function () { bg.classList.add('on'); });
+if (matchMedia('(min-width:960px)').matches) document.getElementById('frame').play().catch(function () {});
+
+// scroll reveal + reels play muted only while on screen
+var io = new IntersectionObserver(function (es) {
+  es.forEach(function (e) {
+    if (e.target.classList.contains('reveal')) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } return; }
+    var v = e.target.querySelector('video');
+    if (e.isIntersecting) v.play().catch(function () {}); else v.pause();
+  });
+}, {threshold:.25});
+document.querySelectorAll('.reveal, .reel').forEach(function (el) { io.observe(el); });
+
+// tap a reel: watch it with sound in a glass player, with the booking button under it
+var dlg = document.getElementById('dlg'), dv = dlg.querySelector('video');
+document.querySelectorAll('.reel').forEach(function (r) {
+  r.addEventListener('click', function () {
+    dv.src = r.querySelector('video').getAttribute('src');
+    dlg.showModal(); dv.play().catch(function () {});
+    PITCH3.track('ViewContent', {content_name:'home-reel-' + r.dataset.name});
+  });
 });
+dlg.addEventListener('close', function () { dv.pause(); });
+dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 
-function sendLeadText(e) {
-  e.preventDefault();
-  var name = document.getElementById('f-name').value.trim();
-  var age = document.getElementById('f-age').value.trim();
-  var parent = document.getElementById('f-parent').value.trim();
-  var checked = document.querySelectorAll('#lead-form .improve-grid input:checked');
-  var improve = Array.prototype.map.call(checked, function (b) { return b.value; }).join(', ');
-  var notes = document.getElementById('f-notes').value.trim();
-
-  var lines = ['New PITCH3 training inquiry.', 'Player: ' + name + ' (age ' + age + ')'];
-  if (parent) lines.push('Parent: ' + parent);
-  if (improve) lines.push('Wants to improve: ' + improve);
-  if (notes) lines.push('Notes: ' + notes);
-
-  PITCH3.track('Lead', {content_name: 'home-form-text'});
-  // ?& body quirk keeps the prefilled text working on both iOS and Android
-  window.location.href = 'sms:+19543099946?&body=' + encodeURIComponent(lines.join('\n'));
-  return false;
+// free evaluation calendar (Acuity), one appointment type per age group
+var ACUITY = 'https://app.acuityscheduling.com/schedule.php?owner=40985581&ref=embedded_csp&appointmentType=';
+function embed(type, label) {
+  var box = document.getElementById('free-box'), fr = document.createElement('iframe');
+  fr.src = ACUITY + type; fr.title = 'Book a free evaluation, ' + label; fr.setAttribute('allow', 'payment');
+  box.innerHTML = ''; box.appendChild(fr);
 }
+embed('101167236', 'ages 9 to 11');
+document.querySelectorAll('.ages button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.ages button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+    embed(b.dataset.type, b.textContent.toLowerCase());
+    PITCH3.track('ViewContent', {content_name:'home-free-' + b.dataset.type});
+  });
+});
+var s = document.createElement('script');      // lets Acuity resize the frame to fit
+s.src = 'https://embed.acuityscheduling.com/js/embed.js'; s.async = true;
+document.body.appendChild(s);
 </script>
 </body>
 </html>
