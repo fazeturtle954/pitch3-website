@@ -93,7 +93,15 @@ section { padding:110px 0; }
 .reels { display:grid; grid-auto-flow:column; grid-auto-columns:min(62vw, 240px); gap:14px; margin-top:40px; padding:4px 24px 20px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
 .reels::-webkit-scrollbar { display:none; }
 .reel { position:relative; aspect-ratio:9/16; padding:0; overflow:hidden; scroll-snap-align:center; cursor:pointer; transition:transform .3s, border-color .3s; }
-.reel:hover { transform:translateY(-4px); border-color:rgba(78,168,255,.6); }
+/* mouse users: the hovered reel grows to near phone size, the rest step back */
+@media (hover:hover) {
+  .reels { padding-top:72px; padding-bottom:80px; margin-top:-8px; }
+  .reel { transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s, opacity .35s, border-color .3s; }
+  .reels:hover .reel:not(:hover) { opacity:.45; }
+  .reel:hover { z-index:2; transform:scale(1.28); border-color:rgba(78,168,255,.7); box-shadow:0 40px 90px rgba(0,0,0,.65); }
+  .reel:hover .play { opacity:0; }
+  .reel .play { transition:opacity .3s; }
+}
 .reel video { width:100%; height:100%; object-fit:cover; border-radius:inherit; }
 .reel .play { position:absolute; left:12px; bottom:12px; display:flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; font-size:13px; font-weight:600; background:rgba(5,12,28,.55); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
 dialog { width:min(420px, 100vw - 32px); padding:16px; color:#fff; background:rgba(10,20,44,.75); }
@@ -140,7 +148,7 @@ footer a { color:var(--ice); text-decoration:none; }
   .picks { grid-template-columns:repeat(3, 1fr); }
   .pick { grid-template-columns:1fr; }
   .pick .num { grid-row:auto; margin-bottom:10px; }
-  .reels { padding-left:max(24px, (100vw - 1160px) / 2); padding-right:max(24px, (100vw - 1160px) / 2); }
+  .reels { padding-left:max(56px, (100vw - 1160px) / 2); padding-right:max(56px, (100vw - 1160px) / 2); }
 }
 @media (min-width:960px) {
   .hero { align-items:center; padding-top:120px; }
@@ -328,6 +336,7 @@ document.querySelectorAll('.reveal, .reel').forEach(function (el) { io.observe(e
 // tap a reel: watch it with sound in a glass player, with the booking button under it
 var dlg = document.getElementById('dlg'), dv = dlg.querySelector('video');
 document.querySelectorAll('.reel').forEach(function (r) {
+  r.addEventListener('mouseenter', function () { var v = r.querySelector('video'); v.currentTime = 0; v.play().catch(function () {}); });
   r.addEventListener('click', function () {
     dv.src = r.querySelector('video').getAttribute('src');
     dlg.showModal(); dv.play().catch(function () {});
