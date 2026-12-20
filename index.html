@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/home/hero.jpg">
+<link rel="preload" as="image" href="assets/home/hero.jpg?v=3">
 <script src="assets/pixel.js"></script>
 <style>
 :root { --deep:#050c1c; --sky:#4ea8ff; --ice:#cfe3ff; --mute:#94a8cc; --glass:rgba(255,255,255,.06); --edge:rgba(255,255,255,.14); }
@@ -58,7 +58,7 @@ img, video { display:block; max-width:100%; }
 .hero-bg video.on { opacity:1; }
 .hero-bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,12,28,.7) 0%, rgba(5,12,28,.35) 22%, rgba(5,12,28,.78) 48%, rgba(5,12,28,.92) 70%, var(--deep) 100%); }
 .hero-grid { display:grid; gap:48px; align-items:center; }
-.hero h1 { text-shadow:0 4px 30px rgba(0,0,0,.4); margin:18px 0 0; font-size:clamp(64px, 15vw, 132px); }
+.hero h1 { text-shadow:0 4px 30px rgba(0,0,0,.4); margin:18px 0 0; font-size:clamp(64px, 15vw, 104px); }
 .hero h1 .w { display:inline-block; opacity:0; transform:translateY(40px); filter:blur(8px); animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(.25s + var(--i) * .12s); }
 .hero .fade { opacity:0; animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(.9s + var(--i) * .12s); transform:translateY(20px); }
 @keyframes rise { to { opacity:1; transform:none; filter:none; } }
@@ -154,9 +154,9 @@ footer a { color:var(--ice); text-decoration:none; }
   .hero { align-items:center; padding-top:120px; }
   .hero-bg video { filter:blur(22px) saturate(1.2); transform:scale(1.15); }
   .hero-bg::after { background:linear-gradient(90deg, rgba(5,12,28,.92) 0%, rgba(5,12,28,.6) 55%, rgba(5,12,28,.35) 100%), linear-gradient(180deg, transparent 75%, var(--deep)); }
-  .hero-grid { grid-template-columns:1.25fr .75fr; }
+  .hero-grid { grid-template-columns:1.15fr .85fr; }
   .hero-frame { display:block; padding:10px; border-radius:30px; opacity:0; animation:rise 1.2s .5s cubic-bezier(.2,.7,.2,1) forwards; transform:translateY(30px); }
-  .hero-frame video { width:100%; aspect-ratio:9/16; max-height:72svh; object-fit:cover; border-radius:22px; }
+  .hero-frame video { width:100%; height:min(76svh, 740px); object-fit:cover; border-radius:22px; }
 }
 @media (max-width:759px) {
   .nav ul li:not(:last-child) { display:none; }
@@ -187,7 +187,7 @@ footer a { color:var(--ice); text-decoration:none; }
 </div>
 
 <header class="hero">
-  <div class="hero-bg"><video id="bg" src="assets/home/hero.mp4" poster="assets/home/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
+  <div class="hero-bg"><video id="bg" src="assets/home/hero.mp4?v=3" poster="assets/home/hero.jpg?v=3" autoplay muted loop playsinline aria-hidden="true"></video></div>
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow fade" style="--i:-4">PITCH3 · Fort Lauderdale · Ages 9–18</div>
@@ -203,7 +203,7 @@ footer a { color:var(--ice); text-decoration:none; }
         <li class="glass">Free evaluation, <b>no commitment</b></li>
       </ul>
     </div>
-    <div class="hero-frame glass"><video id="frame" src="assets/home/hero.mp4" poster="assets/home/hero.jpg" muted loop playsinline preload="none" aria-label="PITCH3 pitchers on the mound"></video></div>
+    <div class="hero-frame glass"><video id="frame" src="assets/home/hero.mp4?v=3" poster="assets/home/hero.jpg?v=3" muted loop playsinline preload="none" aria-label="PITCH3 pitchers on the mound"></video></div>
   </div>
 </header>
 
