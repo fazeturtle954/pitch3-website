@@ -17,6 +17,7 @@ window.PITCH3_PIXEL_ID = "3000160010331428"; // <-- paste Kyle's Pixel ID here
 (function () {
   var id = window.PITCH3_PIXEL_ID;
   if (!id || id === "YOUR_PIXEL_ID") return; // no real ID yet -> stay off
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return; // local previews never send events
 
   !(function (f, b, e, v, n, t, s) {
     if (f.fbq) return;
