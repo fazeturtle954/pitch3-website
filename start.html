@@ -17,6 +17,9 @@
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--deep); color:#fff; font:400 17px/1.6 Inter,-apple-system,BlinkMacSystemFont,sans-serif; }
 a { color:inherit; }
+.nav { display:flex; align-items:center; justify-content:space-between; width:min(760px, 100% - 40px); margin:0 auto; padding:12px 0; font-weight:600; font-size:16px; }
+.nav a { display:flex; align-items:center; gap:6px; min-height:44px; }
+.nav img { height:34px; width:auto; }
 main { width:min(760px, 100% - 40px); margin:0 auto; padding:40px 0 64px; }
 h1, h2 { font-family:Anton,Impact,sans-serif; font-weight:400; text-transform:uppercase; line-height:1.1; margin:0; }
 h1 { font-size:40px; }
@@ -40,6 +43,10 @@ p { margin:8px 0 20px; color:var(--mute); }
 </style>
 </head>
 <body>
+<nav class="nav">
+  <a href="index.html" aria-label="PITCH3 home"><img src="brand/logo/pitch3-logo-white-tight.png" alt="PITCH3"></a>
+  <a href="index.html">See our website <span aria-hidden="true">→</span></a>
+</nav>
 <main>
   <h1>Holiday Special: $100 off Unlimited</h1>
   <p>Join Unlimited by Jan 9 and keep the holiday price every month for as long as he stays.</p>
